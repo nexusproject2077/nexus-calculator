@@ -4,677 +4,834 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Publicité -->
-    <script src="https://pl28922280.effectivegatecpm.com/87/d3/e1/87d3e1562ad7bca5bf357e213c0f5f1b.js"></script>
-
-    <title>Nexus Calculator Pro - Calculatrice Scientifique & Convertisseur d'Unités Gratuit en Ligne</title>
-    <meta name="description" content="Calculatrice scientifique gratuite en ligne avec convertisseur d'unités complet. Guide des formules mathématiques, tableaux de conversion, astuces de calcul. Outil rapide, précis et sans inscription.">
+    <title>Nexus Calculator Pro — Calculatrice & Convertisseur d'Unités en Ligne</title>
+    <meta name="description" content="Calculatrice en ligne gratuite avec convertisseur d'unités complet. Calculs scientifiques, conversions de longueur, masse, température, vitesse et plus. Outil rapide, précis et sans inscription.">
     <meta name="keywords" content="calculatrice en ligne, convertisseur unités, calcul scientifique, conversion température, conversion longueur, formules mathématiques">
     <meta name="author" content="Nexus Calculator Pro">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://nexus-calculator.onrender.com/">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Nexus Calculator Pro - Calculatrice & Convertisseur Gratuit">
-    <meta property="og:description" content="Calculatrice scientifique et convertisseur d'unités gratuit. Formules, guides et tableaux de conversion complets.">
+    <meta property="og:title" content="Nexus Calculator Pro — Calculatrice & Convertisseur Gratuit">
+    <meta property="og:description" content="Calculatrice et convertisseur d'unités gratuit. Formules, guides et tableaux de conversion complets.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nexus-calculator.onrender.com/">
 
-    <!-- Styles CSS -->
-    <link rel="stylesheet" href="styles.css?v=5">
+    <!-- Favicon SVG -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d1220'/><path d='M18.5 3L8 17h7.5L14 29l10-16H16.5z' fill='%2300e5ff'/></svg>">
+
+    <link rel="stylesheet" href="styles.css?v=6">
+
+    <!-- Publicité -->
+    <script src="https://pl28922280.effectivegatecpm.com/87/d3/e1/87d3e1562ad7bca5bf357e213c0f5f1b.js"></script>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="main-nav">
-        <div class="nav-inner">
-            <div class="nav-brand">
-                <span class="nav-logo">&#9889;</span>
-                <span class="nav-title">Nexus Calculator Pro</span>
-            </div>
-            <div class="nav-links">
-                <a href="#calculatrice" class="nav-link" data-nav-tab="calc">Calculatrice</a>
-                <a href="#calculatrice" class="nav-link" data-nav-tab="convert">Convertisseur</a>
-                <a href="#guide" class="nav-link">Guide</a>
-                <a href="#faq" class="nav-link">FAQ</a>
-                <a href="#a-propos" class="nav-link">À propos</a>
-            </div>
-            <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
-        </div>
-    </nav>
 
-    <!-- Hero Section -->
-    <header class="hero-section">
-        <div class="container">
-            <h1>Calculatrice Scientifique & Convertisseur d'Unités Gratuit</h1>
-            <p class="hero-subtitle">Effectuez vos calculs mathématiques et conversions d'unités instantanément. Un outil en ligne gratuit, rapide et précis, accessible depuis n'importe quel appareil.</p>
-        </div>
-    </header>
+<!-- =============================================
+     NAVIGATION
+     ============================================= -->
+<nav class="main-nav">
+    <div class="nav-inner">
+        <a href="#calculatrice" class="nav-brand">
+            <svg class="nav-logo-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M16.5 3L7 17h7.5L13 25l10-14h-7.5z" fill="url(#logoGrad)"/>
+                <defs>
+                    <linearGradient id="logoGrad" x1="7" y1="3" x2="23" y2="25" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#00e5ff"/>
+                        <stop offset="100%" stop-color="#ff2d78"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            <span class="nav-title">Nexus Calculator Pro</span>
+        </a>
 
-    <main class="container">
-        <!-- Calculator Section -->
-        <section id="calculatrice" class="tool-section">
-            <div class="tool-card">
-                <!-- Tabs -->
-                <div class="tabs">
-                    <button class="tab active" data-tab="calc">&#128290; Calculatrice</button>
-                    <button class="tab" data-tab="convert">&#128260; Convertisseur</button>
+        <nav class="nav-links" id="navLinks">
+            <a href="#calculatrice" class="nav-link" data-nav-tab="calc">Calculatrice</a>
+            <a href="#calculatrice" class="nav-link" data-nav-tab="convert">Convertisseur</a>
+            <a href="#guide" class="nav-link">Guide</a>
+            <a href="#faq" class="nav-link">FAQ</a>
+            <a href="#a-propos" class="nav-link">À propos</a>
+        </nav>
+
+        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
+            <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 3.5h16M1 9h16M1 14.5h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+        </button>
+    </div>
+</nav>
+
+<!-- =============================================
+     HERO
+     ============================================= -->
+<header class="hero-section">
+    <div class="container">
+        <h1>Calculatrice & Convertisseur d'Unités Gratuit en Ligne</h1>
+        <p class="hero-subtitle">Effectuez vos calculs et conversions instantanément. Supporte le clavier, conserve votre historique, et fonctionne entièrement dans votre navigateur — sans inscription, sans limites.</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- =============================================
+         TOOL CARD
+         ============================================= -->
+    <section id="calculatrice" class="tool-section">
+        <div class="tool-card">
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active" data-tab="calc">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="2" width="16" height="20" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                        <rect x="7" y="5" width="10" height="3.5" rx="1" fill="currentColor" opacity=".5"/>
+                        <circle cx="8.5" cy="13" r="1.3" fill="currentColor"/>
+                        <circle cx="12" cy="13" r="1.3" fill="currentColor"/>
+                        <circle cx="15.5" cy="13" r="1.3" fill="currentColor"/>
+                        <circle cx="8.5" cy="17" r="1.3" fill="currentColor"/>
+                        <circle cx="12" cy="17" r="1.3" fill="currentColor"/>
+                        <rect x="13.7" y="15.7" width="3.6" height="2.6" rx="0.8" fill="currentColor" opacity=".8"/>
+                    </svg>
+                    Calculatrice
+                </button>
+                <button class="tab" data-tab="convert">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 4v16M7 20l-3-3m3 3l3-3M17 20V4M17 4l3 3m-3-3l-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Convertisseur
+                </button>
+            </div>
+
+            <!-- =============================================
+                 CALCULATOR VIEW
+                 ============================================= -->
+            <div class="view active" id="calcView" data-view="calc">
+
+                <!-- Display -->
+                <div class="calc-display-area">
+                    <div class="calc-display-header">
+                        <span class="display-label">Expression</span>
+                        <button class="copy-btn" id="copyCalcBtn" title="Copier le résultat" aria-label="Copier le résultat">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="calc-display" id="calcDisplay">0</div>
+                    <div class="calc-preview" id="calcPreview"></div>
                 </div>
 
-                <!-- Calculator View -->
-                <div class="view active" id="calcView">
-                    <div class="display-group">
-                        <div>
-                            <div class="display-label">Expression</div>
-                            <div class="display" id="calcDisplay">0</div>
+                <!-- Scientific row -->
+                <div class="sci-row">
+                    <button class="calc-btn sci" data-action="sqrt" title="Racine carrée">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 13h3.5l3 6 5-16 2.5 4H22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <button class="calc-btn sci" data-action="square" title="x au carré">x²</button>
+                    <button class="calc-btn sci" data-action="percent" title="Pourcentage">%</button>
+                    <button class="calc-btn sci" data-action="negate" title="Inverser le signe">±</button>
+                    <button class="calc-btn sci" data-action="pi" title="π = 3.14159…">π</button>
+                </div>
+
+                <!-- Main grid -->
+                <div class="calc-grid">
+                    <button class="calc-btn clear" data-action="clear">C</button>
+                    <button class="calc-btn function" data-value="(">(</button>
+                    <button class="calc-btn function" data-value=")">)</button>
+                    <button class="calc-btn operator" data-value="/">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="5" r="2" fill="currentColor"/>
+                            <line x1="3" y1="12" x2="21" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="12" cy="19" r="2" fill="currentColor"/>
+                        </svg>
+                    </button>
+
+                    <button class="calc-btn" data-value="7">7</button>
+                    <button class="calc-btn" data-value="8">8</button>
+                    <button class="calc-btn" data-value="9">9</button>
+                    <button class="calc-btn operator" data-value="*">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+
+                    <button class="calc-btn" data-value="4">4</button>
+                    <button class="calc-btn" data-value="5">5</button>
+                    <button class="calc-btn" data-value="6">6</button>
+                    <button class="calc-btn operator" data-value="-">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+
+                    <button class="calc-btn" data-value="1">1</button>
+                    <button class="calc-btn" data-value="2">2</button>
+                    <button class="calc-btn" data-value="3">3</button>
+                    <button class="calc-btn operator" data-value="+">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+
+                    <button class="calc-btn function" data-action="backspace" title="Effacer" aria-label="Effacer le dernier caractère">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M21 6H8L3 12l5 6h13V6z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                            <path d="M17 9.5l-4 5M13 9.5l4 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                    <button class="calc-btn" data-value="0">0</button>
+                    <button class="calc-btn" data-value=".">.</button>
+                    <button class="calc-btn equals" data-action="equals">=</button>
+                </div>
+
+                <!-- Keyboard hint -->
+                <div class="keyboard-hint">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="6" width="20" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                        <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M10 14h4M18 14h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                    Clavier pris en charge
+                </div>
+
+            </div><!-- /calcView -->
+
+            <!-- =============================================
+                 CONVERTER VIEW
+                 ============================================= -->
+            <div class="view" id="convertView" data-view="convert">
+                <div class="converter-body">
+
+                    <!-- Category -->
+                    <div>
+                        <div class="field-label">Catégorie</div>
+                        <select id="category">
+                            <option value="length">Longueur</option>
+                            <option value="area">Aire</option>
+                            <option value="volume">Volume</option>
+                            <option value="mass">Masse</option>
+                            <option value="temperature">Température</option>
+                            <option value="speed">Vitesse</option>
+                            <option value="time">Temps</option>
+                            <option value="data">Données numériques</option>
+                        </select>
+                    </div>
+
+                    <!-- Value input -->
+                    <div>
+                        <div class="field-label">Valeur à convertir</div>
+                        <input
+                            type="number"
+                            class="converter-input"
+                            id="converterInput"
+                            placeholder="0"
+                            inputmode="decimal"
+                            autocomplete="off"
+                        >
+                    </div>
+
+                    <!-- Units row -->
+                    <div class="units-row">
+                        <div class="field">
+                            <div class="field-label">De</div>
+                            <select id="fromUnit"></select>
                         </div>
-                        <div>
-                            <div class="display-label">Résultat</div>
-                            <div class="display secondary" id="calcResult">0</div>
+                        <button class="swap-btn" id="swapBtn" title="Inverser les unités" aria-label="Inverser les unités">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M7 4v16M7 20l-3-3m3 3l3-3M17 20V4M17 4l3 3m-3-3l-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <div class="field">
+                            <div class="field-label">Vers</div>
+                            <select id="toUnit"></select>
                         </div>
                     </div>
 
-                    <div class="calc-grid">
-                        <button class="calc-btn clear" data-action="clear">C</button>
-                        <button class="calc-btn function" data-value="(">(</button>
-                        <button class="calc-btn function" data-value=")">)</button>
-                        <button class="calc-btn operator" data-value="/">&#247;</button>
-
-                        <button class="calc-btn" data-value="7">7</button>
-                        <button class="calc-btn" data-value="8">8</button>
-                        <button class="calc-btn" data-value="9">9</button>
-                        <button class="calc-btn operator" data-value="*">&times;</button>
-
-                        <button class="calc-btn" data-value="4">4</button>
-                        <button class="calc-btn" data-value="5">5</button>
-                        <button class="calc-btn" data-value="6">6</button>
-                        <button class="calc-btn operator" data-value="-">&minus;</button>
-
-                        <button class="calc-btn" data-value="1">1</button>
-                        <button class="calc-btn" data-value="2">2</button>
-                        <button class="calc-btn" data-value="3">3</button>
-                        <button class="calc-btn operator" data-value="+">+</button>
-
-                        <button class="calc-btn function" data-action="backspace">&#9003;</button>
-                        <button class="calc-btn" data-value="0">0</button>
-                        <button class="calc-btn" data-value=".">.</button>
-                        <button class="calc-btn equals" data-action="equals">=</button>
-                    </div>
-                </div>
-
-                <!-- Converter View -->
-                <div class="view" id="convertView">
-                    <div class="converter-section">
-                        <div class="input-group">
-                            <div class="label">Catégorie</div>
-                            <select id="category">
-                                <option value="length">&#128207; Longueur</option>
-                                <option value="area">&#128208; Aire</option>
-                                <option value="volume">&#129482; Volume</option>
-                                <option value="mass">&#9878;&#65039; Masse</option>
-                                <option value="temperature">&#127777;&#65039; Température</option>
-                                <option value="speed">&#128640; Vitesse</option>
-                                <option value="time">&#9201;&#65039; Temps</option>
-                                <option value="data">&#128190; Données</option>
-                            </select>
+                    <!-- Result -->
+                    <div class="result-card">
+                        <div class="result-card-header">
+                            <span class="field-label" style="margin-bottom:0">Résultat</span>
+                            <button class="copy-btn" id="copyConvBtn" title="Copier le résultat" aria-label="Copier le résultat">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.5"/>
+                                </svg>
+                            </button>
                         </div>
-
-                        <div>
-                            <div class="label">Valeur à convertir</div>
-                            <div class="display" id="convertValue">0</div>
-                        </div>
-
-                        <div class="input-row">
-                            <div class="input-group">
-                                <div class="label">De</div>
-                                <select id="fromUnit"></select>
-                            </div>
-                            <button class="swap-btn" id="swapBtn">&#8644;</button>
-                            <div class="input-group">
-                                <div class="label">Vers</div>
-                                <select id="toUnit"></select>
-                            </div>
-                        </div>
-
-                        <div class="result-card">
-                            <div class="result-label">Résultat</div>
-                            <div class="result-value" id="resultDisplay">---</div>
-                        </div>
-
-                        <div class="history">
-                            <div class="history-title">Historique récent</div>
-                            <div id="historyList">
-                                <div style="text-align: center; color: var(--text-dim); font-size: 12px;">Aucun historique</div>
-                            </div>
+                        <div class="result-value-row">
+                            <span class="result-value" id="resultDisplay">—</span>
+                            <span class="result-unit" id="resultUnit"></span>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Native Banner Ad -->
-        <div class="ad-native-banner">
-            <script async="async" data-cfasync="false" src="https://pl28922346.effectivegatecpm.com/6318733a7ccf3e80ef82d2674644615f/invoke.js"></script>
-            <div id="container-6318733a7ccf3e80ef82d2674644615f"></div>
+                    <!-- History -->
+                    <div class="history">
+                        <div class="history-header">
+                            <span class="history-title">Historique récent</span>
+                            <button class="clear-hist-btn" id="clearHistBtn" title="Effacer l'historique">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                Effacer
+                            </button>
+                        </div>
+                        <div id="historyList">
+                            <div class="history-empty">Aucun historique</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div><!-- /convertView -->
+
+        </div><!-- /tool-card -->
+    </section>
+
+    <!-- Ad banner -->
+    <div class="ad-native-banner">
+        <script async="async" data-cfasync="false" src="https://pl28922346.effectivegatecpm.com/6318733a7ccf3e80ef82d2674644615f/invoke.js"></script>
+        <div id="container-6318733a7ccf3e80ef82d2674644615f"></div>
+    </div>
+
+    <!-- =============================================
+         GUIDE SECTION
+         ============================================= -->
+    <section id="guide" class="content-section">
+        <h2>Comment utiliser Nexus Calculator Pro</h2>
+
+        <div class="content-grid">
+            <article class="content-card">
+                <h3>Utiliser la calculatrice</h3>
+                <p>La calculatrice supporte les opérations de base ainsi que des fonctions scientifiques. Elle accepte également la saisie clavier.</p>
+                <ol>
+                    <li><strong>Saisir une expression :</strong> Cliquez sur les boutons ou tapez directement sur votre clavier. Les touches numériques, <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>(</code>, <code>)</code>, <code>.</code> sont toutes reconnues.</li>
+                    <li><strong>Fonctions scientifiques :</strong> Utilisez les boutons <code>√</code>, <code>x²</code>, <code>%</code>, <code>±</code> et <code>π</code> pour les calculs avancés.</li>
+                    <li><strong>Aperçu en temps réel :</strong> Le résultat s'affiche instantanément pendant la saisie, sans appuyer sur <code>=</code>.</li>
+                    <li><strong>Corriger une erreur :</strong> La touche <code>Retour arrière</code> ou le bouton effacer supprime le dernier caractère. <code>Échap</code> réinitialise tout.</li>
+                    <li><strong>Copier le résultat :</strong> Cliquez sur l'icône copier pour mettre le résultat dans le presse-papiers.</li>
+                </ol>
+            </article>
+
+            <article class="content-card">
+                <h3>Utiliser le convertisseur d'unités</h3>
+                <p>Le convertisseur intègre 8 catégories et plus de 50 unités. La valeur peut être saisie directement ou importée depuis la calculatrice.</p>
+                <ol>
+                    <li><strong>Choisir la catégorie :</strong> Longueur, aire, volume, masse, température, vitesse, temps ou données numériques.</li>
+                    <li><strong>Saisir la valeur :</strong> Tapez directement dans le champ de valeur, ou basculez depuis la calculatrice — le dernier résultat est automatiquement importé.</li>
+                    <li><strong>Sélectionner les unités :</strong> Choisissez l'unité source (De) et l'unité cible (Vers).</li>
+                    <li><strong>Inverser la conversion :</strong> Cliquez sur le bouton central pour échanger les unités instantanément.</li>
+                    <li><strong>Historique persistant :</strong> Les 10 dernières conversions sont sauvegardées dans votre navigateur. Cliquez sur une entrée pour recharger sa valeur.</li>
+                </ol>
+            </article>
         </div>
+    </section>
 
-        <!-- How to Use Section -->
-        <section id="guide" class="content-section">
-            <h2>Comment utiliser Nexus Calculator Pro</h2>
+    <!-- =============================================
+         UNIT CONVERSION GUIDE
+         ============================================= -->
+    <section class="content-section">
+        <h2>Guide complet de conversion d'unités</h2>
+        <p>Comprendre les conversions d'unités est essentiel dans de nombreux domaines : sciences, ingénierie, cuisine, voyages et vie quotidienne. Voici un guide détaillé des principales catégories de conversion disponibles.</p>
 
-            <div class="content-grid">
-                <article class="content-card">
-                    <h3>Utiliser la calculatrice</h3>
-                    <p>Notre calculatrice en ligne vous permet d'effectuer des opérations mathématiques rapidement et avec précision. Voici comment l'utiliser :</p>
-                    <ol>
-                        <li><strong>Saisir une expression :</strong> Cliquez sur les boutons numériques pour entrer vos chiffres. Utilisez les opérateurs (+, &minus;, &times;, &#247;) pour construire votre expression mathématique.</li>
-                        <li><strong>Utiliser les parenthèses :</strong> Pour les calculs complexes, utilisez les parenthèses ( ) afin de contrôler l'ordre des opérations. Par exemple, <code>(5 + 3) &times; 2</code> donnera 16 au lieu de 11.</li>
-                        <li><strong>Aperçu en temps réel :</strong> Le résultat s'affiche automatiquement au fur et à mesure que vous tapez votre expression, sans avoir besoin d'appuyer sur le bouton égal.</li>
-                        <li><strong>Corriger une erreur :</strong> Utilisez le bouton &#9003; pour supprimer le dernier caractère, ou appuyez sur C pour effacer toute l'expression et recommencer.</li>
-                        <li><strong>Obtenir le résultat final :</strong> Appuyez sur le bouton = pour valider le calcul. Le résultat deviendra la nouvelle expression, vous permettant de continuer vos calculs.</li>
-                    </ol>
-                </article>
-
-                <article class="content-card">
-                    <h3>Utiliser le convertisseur d'unités</h3>
-                    <p>Le convertisseur intégré prend en charge 8 catégories de conversion et des dizaines d'unités différentes. Voici la marche à suivre :</p>
-                    <ol>
-                        <li><strong>Choisir la catégorie :</strong> Sélectionnez le type de conversion souhaité : longueur, aire, volume, masse, température, vitesse, temps ou données numériques.</li>
-                        <li><strong>Entrer la valeur :</strong> Utilisez d'abord la calculatrice pour saisir la valeur à convertir. Passez ensuite à l'onglet Convertisseur : la valeur calculée sera automatiquement utilisée.</li>
-                        <li><strong>Sélectionner les unités :</strong> Choisissez l'unité source dans le menu « De » et l'unité cible dans le menu « Vers ».</li>
-                        <li><strong>Inverser la conversion :</strong> Cliquez sur le bouton &#8644; pour échanger rapidement les unités source et cible.</li>
-                        <li><strong>Consulter l'historique :</strong> Vos 5 dernières conversions sont conservées dans l'historique récent pour référence rapide.</li>
-                    </ol>
-                </article>
+        <article class="content-card">
+            <h3>Conversions de longueur</h3>
+            <p>La longueur est l'une des grandeurs physiques les plus couramment mesurées. Le Système international d'unités (SI) utilise le <strong>mètre</strong> comme unité de base. Voici les principales équivalences :</p>
+            <div class="conversion-table">
+                <table>
+                    <thead>
+                        <tr><th>Conversion</th><th>Équivalence</th><th>Utilisation courante</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1 kilomètre (km)</td><td>1 000 mètres</td><td>Distances routières, géographie</td></tr>
+                        <tr><td>1 mètre (m)</td><td>100 centimètres</td><td>Taille humaine, dimensions de pièces</td></tr>
+                        <tr><td>1 centimètre (cm)</td><td>10 millimètres</td><td>Mesures précises, couture</td></tr>
+                        <tr><td>1 mile (mi)</td><td>1 609,34 mètres</td><td>Distances aux États-Unis et au Royaume-Uni</td></tr>
+                        <tr><td>1 yard (yd)</td><td>0,9144 mètre</td><td>Sports (football américain), textile</td></tr>
+                        <tr><td>1 pied (ft)</td><td>30,48 centimètres</td><td>Aviation, construction</td></tr>
+                        <tr><td>1 pouce (in)</td><td>2,54 centimètres</td><td>Écrans, tuyauterie, vis</td></tr>
+                        <tr><td>1 mille marin (nmi)</td><td>1 852 mètres</td><td>Navigation maritime et aérienne</td></tr>
+                    </tbody>
+                </table>
             </div>
-        </section>
+            <p>Le système métrique, adopté par la majorité des pays du monde, offre l'avantage d'être basé sur des puissances de 10. Le système impérial, encore utilisé aux États-Unis, nécessite des facteurs de conversion spécifiques.</p>
+        </article>
 
-        <!-- Unit Conversion Guide -->
-        <section class="content-section">
-            <h2>Guide complet de conversion d'unités</h2>
-            <p>Comprendre les conversions d'unités est essentiel dans de nombreux domaines : sciences, ingénierie, cuisine, voyages et vie quotidienne. Voici un guide détaillé des principales catégories de conversion disponibles dans notre outil.</p>
+        <article class="content-card">
+            <h3>Conversions de température</h3>
+            <p>La température est une grandeur physique qui se mesure avec trois échelles principales. Contrairement aux autres unités, les conversions de température ne sont pas de simples multiplications car les échelles ont des points zéro différents.</p>
 
+            <h4>Les trois échelles de température</h4>
+            <ul>
+                <li><strong>Celsius (°C) :</strong> Utilisée dans la majorité des pays du monde. L'eau gèle à 0 °C et bout à 100 °C à pression atmosphérique normale.</li>
+                <li><strong>Fahrenheit (°F) :</strong> Principalement utilisée aux États-Unis. L'eau gèle à 32 °F et bout à 212 °F.</li>
+                <li><strong>Kelvin (K) :</strong> Unité du Système international, utilisée en sciences. Le zéro absolu (0 K = &minus;273,15 °C) est la température théorique la plus basse possible.</li>
+            </ul>
+
+            <h4>Formules de conversion</h4>
+            <ul>
+                <li><strong>Celsius vers Fahrenheit :</strong> °F = (°C &times; 9/5) + 32</li>
+                <li><strong>Fahrenheit vers Celsius :</strong> °C = (°F &minus; 32) &times; 5/9</li>
+                <li><strong>Celsius vers Kelvin :</strong> K = °C + 273,15</li>
+                <li><strong>Kelvin vers Celsius :</strong> °C = K &minus; 273,15</li>
+            </ul>
+        </article>
+
+        <article class="content-card">
+            <h3>Conversions de masse</h3>
+            <p>La masse mesure la quantité de matière d'un objet. Le <strong>kilogramme</strong> est l'unité de base du SI. Ne confondez pas masse et poids : la masse est constante, tandis que le poids dépend de la gravité.</p>
+            <div class="conversion-table">
+                <table>
+                    <thead>
+                        <tr><th>Conversion</th><th>Équivalence</th><th>Utilisation courante</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1 tonne (t)</td><td>1 000 kilogrammes</td><td>Industrie, transport de marchandises</td></tr>
+                        <tr><td>1 kilogramme (kg)</td><td>1 000 grammes</td><td>Poids corporel, courses alimentaires</td></tr>
+                        <tr><td>1 gramme (g)</td><td>0,001 kilogramme</td><td>Cuisine, pharmacie</td></tr>
+                        <tr><td>1 livre (lb)</td><td>453,592 grammes</td><td>Commerce (pays anglo-saxons)</td></tr>
+                        <tr><td>1 once (oz)</td><td>28,3495 grammes</td><td>Cuisine, métaux précieux</td></tr>
+                        <tr><td>1 stone (st)</td><td>6,35029 kilogrammes</td><td>Poids corporel (Royaume-Uni)</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <article class="content-card">
+            <h3>Conversions de données numériques</h3>
+            <p>Dans le domaine informatique, les données se mesurent en octets. Le système utilise des puissances de 2 (système binaire) :</p>
+            <ul>
+                <li><strong>1 kilooctet (Ko)</strong> = 1 024 octets. Taille approximative d'un court message texte.</li>
+                <li><strong>1 mégaoctet (Mo)</strong> = 1 024 Ko = 1 048 576 octets. Environ la taille d'une photo compressée.</li>
+                <li><strong>1 gigaoctet (Go)</strong> = 1 024 Mo. Environ 250 chansons MP3 ou 1 heure de vidéo SD.</li>
+                <li><strong>1 téraoctet (To)</strong> = 1 024 Go. Disque dur standard actuel.</li>
+            </ul>
+            <p>Cette distinction entre les préfixes binaires (1 024) et décimaux (1 000) explique pourquoi un disque vendu comme « 1 To » affiche environ 931 Go dans le système d'exploitation.</p>
+        </article>
+
+        <article class="content-card">
+            <h3>Conversions de vitesse</h3>
+            <p>La vitesse exprime le rapport entre une distance parcourue et le temps mis pour la parcourir.</p>
+            <ul>
+                <li><strong>Mètres par seconde (m/s) :</strong> Unité du SI. La vitesse du son dans l'air est d'environ 343 m/s.</li>
+                <li><strong>Kilomètres par heure (km/h) :</strong> Unité courante pour les vitesses routières. 1 km/h = 0,2778 m/s.</li>
+                <li><strong>Miles par heure (mph) :</strong> Utilisée aux États-Unis et au Royaume-Uni. 1 mph = 1,60934 km/h.</li>
+                <li><strong>Nœud (kn) :</strong> Utilisé en navigation. 1 nœud = 1 mille marin/heure = 1,852 km/h.</li>
+                <li><strong>Mach :</strong> Rapport à la vitesse du son. Mach 1 = 343 m/s à 20 °C.</li>
+            </ul>
+        </article>
+    </section>
+
+    <!-- =============================================
+         MATHEMATICAL FORMULAS
+         ============================================= -->
+    <section class="content-section">
+        <h2>Formules mathématiques essentielles</h2>
+        <p>Voici un aide-mémoire des formules mathématiques les plus utilisées, que vous pouvez vérifier directement avec la calculatrice.</p>
+
+        <div class="content-grid">
             <article class="content-card">
-                <h3>Conversions de longueur</h3>
-                <p>La longueur est l'une des grandeurs physiques les plus couramment mesurées. Le Système international d'unités (SI) utilise le <strong>mètre</strong> comme unité de base. Voici les principales équivalences :</p>
-                <div class="conversion-table">
-                    <table>
-                        <thead>
-                            <tr><th>Conversion</th><th>Équivalence</th><th>Utilisation courante</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>1 kilomètre (km)</td><td>1 000 mètres</td><td>Distances routières, géographie</td></tr>
-                            <tr><td>1 mètre (m)</td><td>100 centimètres</td><td>Taille humaine, dimensions de pièces</td></tr>
-                            <tr><td>1 centimètre (cm)</td><td>10 millimètres</td><td>Mesures précises, couture</td></tr>
-                            <tr><td>1 mile (mi)</td><td>1 609,34 mètres</td><td>Distances aux États-Unis et au Royaume-Uni</td></tr>
-                            <tr><td>1 yard (yd)</td><td>0,9144 mètre</td><td>Sports (football américain), textile</td></tr>
-                            <tr><td>1 pied (ft)</td><td>30,48 centimètres</td><td>Aviation, construction (pays anglo-saxons)</td></tr>
-                            <tr><td>1 pouce (in)</td><td>2,54 centimètres</td><td>Écrans, tuyauterie, vis</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-                <p>Le système métrique, adopté par la majorité des pays du monde, offre l'avantage d'être basé sur des puissances de 10, ce qui facilite grandement les conversions. Par exemple, pour convertir des kilomètres en mètres, il suffit de multiplier par 1 000. Le système impérial, encore utilisé aux États-Unis, au Royaume-Uni et dans quelques autres pays, nécessite des facteurs de conversion spécifiques.</p>
-            </article>
-
-            <article class="content-card">
-                <h3>Conversions de température</h3>
-                <p>La température est une grandeur physique qui se mesure avec trois échelles principales. Contrairement aux autres unités, les conversions de température ne sont pas de simples multiplications car les échelles ont des points zéro différents.</p>
-
-                <h4>Les trois échelles de température</h4>
+                <h3>Géométrie</h3>
                 <ul>
-                    <li><strong>Celsius (°C) :</strong> Utilisée dans la majorité des pays du monde. L'eau gèle à 0 °C et bout à 100 °C à pression atmosphérique normale. Inventée par Anders Celsius en 1742.</li>
-                    <li><strong>Fahrenheit (°F) :</strong> Principalement utilisée aux États-Unis. L'eau gèle à 32 °F et bout à 212 °F. Créée par Daniel Gabriel Fahrenheit en 1724.</li>
-                    <li><strong>Kelvin (K) :</strong> Unité du Système international, utilisée en sciences. Le zéro absolu (0 K = &minus;273,15 °C) est la température théorique la plus basse possible. Pas de degré devant le K.</li>
+                    <li><strong>Aire d'un cercle :</strong> A = &pi; &times; r²</li>
+                    <li><strong>Périmètre d'un cercle :</strong> P = 2 &times; &pi; &times; r</li>
+                    <li><strong>Aire d'un rectangle :</strong> A = longueur &times; largeur</li>
+                    <li><strong>Aire d'un triangle :</strong> A = (base &times; hauteur) / 2</li>
+                    <li><strong>Volume d'une sphère :</strong> V = (4/3) &times; &pi; &times; r³</li>
+                    <li><strong>Volume d'un cylindre :</strong> V = &pi; &times; r² &times; h</li>
+                    <li><strong>Théorème de Pythagore :</strong> a² + b² = c²</li>
                 </ul>
+            </article>
 
-                <h4>Formules de conversion</h4>
+            <article class="content-card">
+                <h3>Arithmétique et algèbre</h3>
                 <ul>
-                    <li><strong>Celsius vers Fahrenheit :</strong> °F = (°C &times; 9/5) + 32</li>
-                    <li><strong>Fahrenheit vers Celsius :</strong> °C = (°F &minus; 32) &times; 5/9</li>
-                    <li><strong>Celsius vers Kelvin :</strong> K = °C + 273,15</li>
-                    <li><strong>Kelvin vers Celsius :</strong> °C = K &minus; 273,15</li>
+                    <li><strong>Pourcentage :</strong> (partie / total) &times; 100</li>
+                    <li><strong>Moyenne :</strong> somme des valeurs / nombre de valeurs</li>
+                    <li><strong>Identité remarquable :</strong> (a + b)² = a² + 2ab + b²</li>
+                    <li><strong>Identité remarquable :</strong> (a &minus; b)² = a² &minus; 2ab + b²</li>
+                    <li><strong>Différence de carrés :</strong> a² &minus; b² = (a + b)(a &minus; b)</li>
+                    <li><strong>Règle de trois :</strong> Si a &rarr; b, alors x &rarr; (x &times; b) / a</li>
                 </ul>
-
-                <p><strong>Astuce pratique :</strong> Pour une estimation rapide de Celsius en Fahrenheit, doublez la valeur en Celsius et ajoutez 30. Par exemple, 20 °C ≈ (20 &times; 2) + 30 = 70 °F (valeur exacte : 68 °F). Cette méthode est suffisamment précise pour un usage quotidien.</p>
             </article>
 
             <article class="content-card">
-                <h3>Conversions de masse</h3>
-                <p>La masse mesure la quantité de matière d'un objet. Le <strong>kilogramme</strong> est l'unité de base du SI. Ne confondez pas masse et poids : la masse est constante, tandis que le poids dépend de la gravité.</p>
-                <div class="conversion-table">
-                    <table>
-                        <thead>
-                            <tr><th>Conversion</th><th>Équivalence</th><th>Utilisation courante</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>1 tonne (t)</td><td>1 000 kilogrammes</td><td>Industrie, transport de marchandises</td></tr>
-                            <tr><td>1 kilogramme (kg)</td><td>1 000 grammes</td><td>Poids corporel, courses alimentaires</td></tr>
-                            <tr><td>1 gramme (g)</td><td>0,001 kilogramme</td><td>Cuisine, pharmacie</td></tr>
-                            <tr><td>1 livre (lb)</td><td>453,592 grammes</td><td>Commerce (pays anglo-saxons)</td></tr>
-                            <tr><td>1 once (oz)</td><td>28,3495 grammes</td><td>Cuisine, métaux précieux</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </article>
-
-            <article class="content-card">
-                <h3>Conversions de données numériques</h3>
-                <p>Dans le domaine informatique, les données se mesurent en octets (bytes en anglais). Le système utilise des puissances de 2 (système binaire) plutôt que des puissances de 10 :</p>
+                <h3>Calculs financiers</h3>
                 <ul>
-                    <li><strong>1 kilooctet (Ko)</strong> = 1 024 octets (et non 1 000). C'est la taille approximative d'un court message texte.</li>
-                    <li><strong>1 mégaoctet (Mo)</strong> = 1 024 Ko = 1 048 576 octets. Environ la taille d'une photo compressée ou d'une minute de musique MP3.</li>
-                    <li><strong>1 gigaoctet (Go)</strong> = 1 024 Mo = 1 073 741 824 octets. Environ 250 chansons MP3 ou 1 heure de vidéo en définition standard.</li>
+                    <li><strong>Intérêt simple :</strong> I = Capital &times; Taux &times; Durée</li>
+                    <li><strong>Intérêt composé :</strong> Montant = Capital &times; (1 + taux)ⁿ</li>
+                    <li><strong>TVA :</strong> Prix TTC = Prix HT &times; (1 + taux TVA / 100)</li>
+                    <li><strong>Remise :</strong> Prix remisé = Prix &times; (1 &minus; remise / 100)</li>
+                    <li><strong>Marge :</strong> Marge = (Vente &minus; Coût) / Vente &times; 100</li>
+                    <li><strong>Règle des 72 :</strong> Doublement en 72 / taux% années</li>
                 </ul>
-                <p>Cette distinction entre les préfixes binaires (1 024) et décimaux (1 000) est une source fréquente de confusion. Les fabricants de disques durs utilisent souvent les préfixes décimaux, ce qui explique pourquoi un disque vendu comme « 1 To » affiche environ 931 Go dans le système d'exploitation.</p>
             </article>
 
             <article class="content-card">
-                <h3>Conversions de vitesse</h3>
-                <p>La vitesse exprime le rapport entre une distance parcourue et le temps mis pour la parcourir. Les unités les plus courantes sont :</p>
+                <h3>Conversions de temps utiles</h3>
                 <ul>
-                    <li><strong>Mètres par seconde (m/s) :</strong> Unité du SI, utilisée en physique. La vitesse du son dans l'air est d'environ 343 m/s.</li>
-                    <li><strong>Kilomètres par heure (km/h) :</strong> Unité courante pour les vitesses routières en Europe, Asie et Afrique. 1 km/h = 0,2778 m/s.</li>
-                    <li><strong>Miles par heure (mph) :</strong> Utilisée aux États-Unis et au Royaume-Uni pour les vitesses routières. 1 mph = 1,60934 km/h.</li>
+                    <li><strong>1 heure</strong> = 60 minutes = 3 600 secondes</li>
+                    <li><strong>1 jour</strong> = 24 heures = 86 400 secondes</li>
+                    <li><strong>1 semaine</strong> = 7 jours = 168 heures</li>
+                    <li><strong>1 mois</strong> = 30 jours = 2 592 000 secondes (approximatif)</li>
+                    <li><strong>1 année</strong> = 365,25 jours (en moyenne)</li>
+                    <li><strong>Astuce :</strong> Minutes en heures décimales : divisez par 60. Ex : 45 min = 0,75 h.</li>
                 </ul>
-                <p><strong>Astuce :</strong> Pour convertir rapidement des km/h en m/s, divisez par 3,6. Par exemple, 90 km/h &#247; 3,6 = 25 m/s.</p>
             </article>
-        </section>
+        </div>
+    </section>
 
-        <!-- Mathematical Formulas Section -->
-        <section class="content-section">
-            <h2>Formules mathématiques essentielles</h2>
-            <p>Voici un aide-mémoire des formules mathématiques les plus utilisées, que vous pouvez vérifier directement avec notre calculatrice.</p>
+    <!-- =============================================
+         FAQ
+         ============================================= -->
+    <section id="faq" class="content-section">
+        <h2>Questions fréquemment posées</h2>
 
-            <div class="content-grid">
-                <article class="content-card">
-                    <h3>Géométrie</h3>
-                    <ul>
-                        <li><strong>Aire d'un cercle :</strong> A = &pi; &times; r&sup2;</li>
-                        <li><strong>Périmètre d'un cercle :</strong> P = 2 &times; &pi; &times; r</li>
-                        <li><strong>Aire d'un rectangle :</strong> A = longueur &times; largeur</li>
-                        <li><strong>Aire d'un triangle :</strong> A = (base &times; hauteur) / 2</li>
-                        <li><strong>Volume d'une sphère :</strong> V = (4/3) &times; &pi; &times; r&sup3;</li>
-                        <li><strong>Volume d'un cylindre :</strong> V = &pi; &times; r&sup2; &times; h</li>
-                        <li><strong>Théorème de Pythagore :</strong> a&sup2; + b&sup2; = c&sup2;</li>
-                    </ul>
-                </article>
+        <div class="faq-list">
+            <details class="faq-item">
+                <summary>La calculatrice Nexus est-elle gratuite ?</summary>
+                <p>Oui, Nexus Calculator Pro est entièrement gratuit et le restera. Aucune inscription n'est requise. L'outil est financé par la publicité affichée sur le site, ce qui nous permet de maintenir un service de qualité pour tous les utilisateurs.</p>
+            </details>
 
-                <article class="content-card">
-                    <h3>Arithmétique et algèbre</h3>
-                    <ul>
-                        <li><strong>Pourcentage :</strong> (partie / total) &times; 100</li>
-                        <li><strong>Moyenne :</strong> somme des valeurs / nombre de valeurs</li>
-                        <li><strong>Identité remarquable :</strong> (a + b)&sup2; = a&sup2; + 2ab + b&sup2;</li>
-                        <li><strong>Identité remarquable :</strong> (a &minus; b)&sup2; = a&sup2; &minus; 2ab + b&sup2;</li>
-                        <li><strong>Différence de carrés :</strong> a&sup2; &minus; b&sup2; = (a + b)(a &minus; b)</li>
-                        <li><strong>Règle de trois :</strong> Si a &rarr; b, alors x &rarr; (x &times; b) / a</li>
-                    </ul>
-                </article>
+            <details class="faq-item">
+                <summary>Les calculs sont-ils précis ?</summary>
+                <p>Oui. La calculatrice utilise une arithmétique en virgule flottante double précision (64 bits, norme IEEE 754), précise jusqu'à environ 15&ndash;17 chiffres significatifs. L'affichage est formaté intelligemment pour supprimer le bruit flottant (ex : <code>0.1 + 0.2</code> affiche <code>0.3</code> et non <code>0.30000000000000004</code>). Pour les conversions, nous utilisons les facteurs du Système international d'unités (SI).</p>
+            </details>
 
-                <article class="content-card">
-                    <h3>Calculs financiers</h3>
-                    <ul>
-                        <li><strong>Intérêt simple :</strong> I = Capital &times; Taux &times; Durée</li>
-                        <li><strong>Intérêt composé :</strong> Montant = Capital &times; (1 + taux)^n</li>
-                        <li><strong>TVA :</strong> Prix TTC = Prix HT &times; (1 + taux TVA / 100)</li>
-                        <li><strong>Remise :</strong> Prix remisé = Prix &times; (1 &minus; remise / 100)</li>
-                        <li><strong>Marge bénéficiaire :</strong> Marge = (Prix de vente &minus; Coût) / Prix de vente &times; 100</li>
-                    </ul>
-                </article>
+            <details class="faq-item">
+                <summary>Puis-je utiliser la calculatrice sur mon téléphone ?</summary>
+                <p>Absolument. Nexus Calculator Pro est entièrement responsive : l'interface s'adapte automatiquement aux smartphones, tablettes et ordinateurs. Les boutons sont dimensionnés pour le tactile et l'interface s'ajuste à tous les formats d'écran.</p>
+            </details>
 
-                <article class="content-card">
-                    <h3>Conversions de temps utiles</h3>
-                    <ul>
-                        <li><strong>1 heure</strong> = 60 minutes = 3 600 secondes</li>
-                        <li><strong>1 jour</strong> = 24 heures = 1 440 minutes = 86 400 secondes</li>
-                        <li><strong>1 semaine</strong> = 7 jours = 168 heures</li>
-                        <li><strong>1 année</strong> = 365,25 jours (en moyenne, tenant compte des années bissextiles)</li>
-                        <li><strong>Astuce :</strong> Pour convertir des minutes en heures décimales, divisez par 60. Exemple : 45 minutes = 0,75 heure.</li>
-                    </ul>
-                </article>
-            </div>
-        </section>
+            <details class="faq-item">
+                <summary>Quelles catégories de conversion sont disponibles ?</summary>
+                <p>Notre convertisseur prend en charge 8 catégories : <strong>Longueur</strong> (9 unités dont les milles marins), <strong>Aire</strong> (8 unités), <strong>Volume</strong> (8 unités dont les tasses et onces liquides), <strong>Masse</strong> (7 unités dont les stones), <strong>Température</strong> (Celsius, Fahrenheit, Kelvin), <strong>Vitesse</strong> (5 unités dont nœuds et Mach), <strong>Temps</strong> (8 unités de la milliseconde à l'année) et <strong>Données numériques</strong> (8 unités dont les téraoctets et les bits).</p>
+            </details>
 
-        <!-- FAQ Section -->
-        <section id="faq" class="content-section">
-            <h2>Questions fréquemment posées</h2>
+            <details class="faq-item">
+                <summary>Mes données sont-elles enregistrées ?</summary>
+                <p>L'historique de conversion est sauvegardé localement dans votre navigateur (localStorage) pour persister entre les sessions. Aucun calcul ni donnée personnelle n'est transmis à un serveur. Vous pouvez effacer l'historique à tout moment via le bouton dédié.</p>
+            </details>
 
-            <div class="faq-list">
-                <details class="faq-item">
-                    <summary>La calculatrice Nexus est-elle gratuite ?</summary>
-                    <p>Oui, Nexus Calculator Pro est entièrement gratuit et le restera. Aucune inscription n'est requise. Vous pouvez l'utiliser autant de fois que vous le souhaitez, sans aucune limitation. L'outil est financé par la publicité affichée sur le site, ce qui nous permet de maintenir un service gratuit et de qualité pour tous les utilisateurs.</p>
-                </details>
+            <details class="faq-item">
+                <summary>Comment fonctionne l'ordre des opérations ?</summary>
+                <p>La calculatrice respecte l'ordre standard PEMDAS/BODMAS : parenthèses en premier, puis multiplications et divisions (gauche à droite), puis additions et soustractions. Exemple : <code>2 + 3 × 4</code> = 14 (et non 20), car la multiplication est prioritaire. Utilisez des parenthèses pour forcer un ordre spécifique.</p>
+            </details>
 
-                <details class="faq-item">
-                    <summary>Les calculs sont-ils précis ?</summary>
-                    <p>Oui, notre calculatrice utilise le moteur de calcul JavaScript intégré au navigateur, qui offre une précision en virgule flottante double précision (64 bits, norme IEEE 754). Cela signifie que les résultats sont précis jusqu'à environ 15-17 chiffres significatifs. Pour les conversions d'unités, nous utilisons les facteurs de conversion officiels du Système international d'unités (SI) et les standards internationaux reconnus.</p>
-                </details>
+            <details class="faq-item">
+                <summary>Le clavier est-il pris en charge ?</summary>
+                <p>Oui. Lorsque la calculatrice est active, toutes les touches numériques, les opérateurs (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>), les parenthèses, le point décimal, <code>Entrée</code> (égal), <code>Retour arrière</code> et <code>Échap</code> (effacer tout) fonctionnent directement. La touche <code>%</code> applique le pourcentage et <code>p</code> insère π.</p>
+            </details>
+        </div>
+    </section>
 
-                <details class="faq-item">
-                    <summary>Puis-je utiliser la calculatrice sur mon téléphone ?</summary>
-                    <p>Absolument. Nexus Calculator Pro est conçu avec une approche « responsive design », ce qui signifie que l'interface s'adapte automatiquement à la taille de votre écran. Que vous utilisiez un smartphone, une tablette ou un ordinateur de bureau, l'outil fonctionnera parfaitement. Les boutons sont dimensionnés pour être facilement utilisables au toucher sur les appareils mobiles.</p>
-                </details>
+    <!-- =============================================
+         TIPS
+         ============================================= -->
+    <section class="content-section">
+        <h2>Astuces et raccourcis de calcul mental</h2>
+        <p>Maîtriser le calcul mental est une compétence précieuse. Voici des techniques éprouvées, vérifiables directement avec la calculatrice.</p>
 
-                <details class="faq-item">
-                    <summary>Quelles catégories de conversion sont disponibles ?</summary>
-                    <p>Notre convertisseur prend en charge 8 catégories de conversion : <strong>Longueur</strong> (mètres, kilomètres, miles, pieds, pouces, etc.), <strong>Aire</strong> (mètres carrés, hectares, pieds carrés), <strong>Volume</strong> (litres, millilitres, mètres cubes, gallons), <strong>Masse</strong> (kilogrammes, grammes, livres, onces), <strong>Température</strong> (Celsius, Fahrenheit, Kelvin), <strong>Vitesse</strong> (m/s, km/h, mph), <strong>Temps</strong> (secondes, minutes, heures, jours) et <strong>Données numériques</strong> (octets, Ko, Mo, Go). Chaque catégorie utilise les facteurs de conversion officiels pour garantir des résultats exacts.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Mes données sont-elles enregistrées ?</summary>
-                    <p>Non. Nexus Calculator Pro fonctionne entièrement dans votre navigateur. Aucun calcul ni aucune conversion n'est envoyé à un serveur. L'historique de conversion est conservé uniquement pendant votre session de navigation et disparaît lorsque vous fermez la page. Nous ne collectons aucune donnée personnelle liée à vos calculs.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Comment fonctionne l'ordre des opérations ?</summary>
-                    <p>Notre calculatrice respecte l'ordre standard des opérations mathématiques (PEMDAS/BODMAS) : les parenthèses sont évaluées en premier, puis les multiplications et divisions (de gauche à droite), et enfin les additions et soustractions (de gauche à droite). Utilisez les parenthèses pour forcer un ordre de calcul spécifique. Par exemple, <code>2 + 3 &times; 4</code> donnera 14 (et non 20), car la multiplication est prioritaire.</p>
-                </details>
-
-                <details class="faq-item">
-                    <summary>Quelle est la différence entre le système métrique et le système impérial ?</summary>
-                    <p>Le <strong>système métrique</strong> (ou Système international d'unités, SI) est basé sur des multiples de 10, ce qui le rend très intuitif. Il est utilisé par la quasi-totalité des pays du monde. Le <strong>système impérial</strong> utilise des unités comme les pouces, pieds, yards, miles, livres et onces, avec des facteurs de conversion irréguliers. Il est principalement utilisé aux États-Unis, au Royaume-Uni (partiellement) et dans quelques autres pays. Notre convertisseur vous permet de passer facilement de l'un à l'autre.</p>
-                </details>
-            </div>
-        </section>
-
-        <!-- Tips Section -->
-        <section class="content-section">
-            <h2>Astuces et raccourcis de calcul mental</h2>
-            <p>Maîtriser le calcul mental est une compétence précieuse au quotidien. Voici quelques techniques éprouvées pour effectuer des calculs rapidement dans votre tête, que vous pouvez ensuite vérifier avec notre calculatrice.</p>
-
-            <div class="content-grid">
-                <article class="content-card">
-                    <h3>Multiplier par 5 rapidement</h3>
-                    <p>Pour multiplier un nombre par 5, multipliez-le d'abord par 10 puis divisez par 2. C'est souvent plus simple que de multiplier directement par 5.</p>
-                    <p><strong>Exemple :</strong> 48 &times; 5 = 48 &times; 10 / 2 = 480 / 2 = 240</p>
-                </article>
-
-                <article class="content-card">
-                    <h3>Calculer un pourcentage</h3>
-                    <p>Pour calculer X% de Y, sachez que X% de Y = Y% de X. Choisissez le calcul le plus simple. De plus, 10% d'un nombre, c'est simplement ce nombre divisé par 10.</p>
-                    <p><strong>Exemple :</strong> 8% de 50 = 50% de 8 = 4. Beaucoup plus simple !</p>
-                </article>
-
-                <article class="content-card">
-                    <h3>La règle du 72</h3>
-                    <p>Pour estimer le temps de doublement d'un investissement, divisez 72 par le taux d'intérêt annuel. Cette règle est utilisée par les professionnels de la finance.</p>
-                    <p><strong>Exemple :</strong> À un taux de 6%, un investissement doublera en environ 72 / 6 = 12 ans.</p>
-                </article>
-
-                <article class="content-card">
-                    <h3>Multiplier par 11</h3>
-                    <p>Pour multiplier un nombre à deux chiffres par 11, additionnez les deux chiffres et placez le résultat entre eux. Si la somme dépasse 9, reportez la dizaine.</p>
-                    <p><strong>Exemple :</strong> 36 &times; 11 : 3_(3+6)_6 = 396. Pour 85 &times; 11 : 8_(8+5)_5 = 8_(13)_5 = 935.</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- Practical Use Cases Section -->
-        <section class="content-section">
-            <h2>Cas pratiques d'utilisation des conversions</h2>
-            <p>Les conversions d'unités ne sont pas qu'un exercice théorique. Elles ont des applications concrètes dans de nombreux domaines du quotidien. Voici des exemples pratiques où notre convertisseur peut vous aider.</p>
-
-            <div class="content-grid">
-                <article class="content-card">
-                    <h3>En cuisine et pâtisserie</h3>
-                    <p>Les recettes internationales utilisent souvent des unités différentes. Une recette américaine peut demander des « cups » (tasses) ou des « ounces » (onces), tandis qu'une recette européenne utilisera des grammes et des millilitres.</p>
-                    <h4>Conversions courantes en cuisine</h4>
-                    <ul>
-                        <li><strong>1 cup (tasse américaine)</strong> = 240 ml de liquide ou environ 125 g de farine</li>
-                        <li><strong>1 tablespoon (cuillère à soupe US)</strong> = 15 ml</li>
-                        <li><strong>1 teaspoon (cuillère à café US)</strong> = 5 ml</li>
-                        <li><strong>1 stick de beurre</strong> = 113 g = 8 tablespoons</li>
-                        <li><strong>350°F</strong> = 175°C (four moyen)</li>
-                        <li><strong>1 pound de viande</strong> = 454 g (environ 4 portions)</li>
-                    </ul>
-                    <p><strong>Astuce :</strong> Utilisez notre convertisseur de température pour adapter les temps de cuisson entre recettes américaines (°F) et européennes (°C).</p>
-                </article>
-
-                <article class="content-card">
-                    <h3>Pour les voyages internationaux</h3>
-                    <p>Voyager dans un pays utilisant un système de mesure différent peut être déroutant. Aux États-Unis, les distances sont en miles, les températures en Fahrenheit, et le carburant se vend au gallon.</p>
-                    <h4>Conversions utiles en voyage</h4>
-                    <ul>
-                        <li><strong>Vitesse :</strong> 60 mph ≈ 97 km/h (limite courante sur autoroute US)</li>
-                        <li><strong>Distance :</strong> 100 miles ≈ 161 km</li>
-                        <li><strong>Carburant :</strong> 1 gallon US = 3,78 litres</li>
-                        <li><strong>Température :</strong> 70°F ≈ 21°C (température ambiante confortable)</li>
-                        <li><strong>Poids bagages :</strong> 50 lbs = 22,7 kg (limite typique des compagnies aériennes)</li>
-                    </ul>
-                    <p><strong>Conseil :</strong> Mémorisez que 30°C ≈ 86°F (journée chaude) et 0°C = 32°F (point de congélation).</p>
-                </article>
-
-                <article class="content-card">
-                    <h3>Bricolage et construction</h3>
-                    <p>Les plans de construction et les matériaux peuvent utiliser le système métrique ou impérial. Les vis, tuyaux et bois sont souvent vendus en pouces dans certains pays.</p>
-                    <h4>Dimensions courantes</h4>
-                    <ul>
-                        <li><strong>Contreplaqué standard :</strong> 4' &times; 8' = 1,22 m &times; 2,44 m</li>
-                        <li><strong>Planche 2&times;4 :</strong> En réalité 1,5" &times; 3,5" = 38 mm &times; 89 mm</li>
-                        <li><strong>Tuyau 1/2 pouce :</strong> Diamètre extérieur ≈ 21 mm</li>
-                        <li><strong>Vis #8 :</strong> Diamètre ≈ 4 mm</li>
-                        <li><strong>1 pied carré</strong> = 0,093 m² (pour calculer les surfaces)</li>
-                    </ul>
-                    <p><strong>Note :</strong> Dans la construction, le « pied » (foot) reste très utilisé même dans les pays métriques pour certains matériaux importés.</p>
-                </article>
-
-                <article class="content-card">
-                    <h3>Sport et fitness</h3>
-                    <p>Les équipements de sport et les applications fitness utilisent parfois des unités différentes selon leur origine. Les tapis de course affichent souvent en miles, les poids en livres.</p>
-                    <h4>Conversions sportives</h4>
-                    <ul>
-                        <li><strong>Marathon :</strong> 26,2 miles = 42,195 km</li>
-                        <li><strong>Semi-marathon :</strong> 13,1 miles = 21,1 km</li>
-                        <li><strong>Course de 5K :</strong> 5 km = 3,1 miles</li>
-                        <li><strong>Haltères 45 lbs :</strong> = 20,4 kg (disque olympique standard)</li>
-                        <li><strong>Pace 8:00/mile :</strong> = 4:58/km</li>
-                    </ul>
-                    <p><strong>Astuce running :</strong> Pour convertir votre allure de min/km en min/mile, multipliez par 1,609. Un pace de 5:00/km équivaut à environ 8:03/mile.</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- History of Measurement Systems -->
-        <section class="content-section">
-            <h2>Histoire des systèmes de mesure</h2>
-            <p>Comprendre l'origine des différents systèmes de mesure aide à mieux appréhender pourquoi plusieurs systèmes coexistent aujourd'hui. Voici un aperçu historique des principales unités de mesure.</p>
+        <div class="content-grid">
+            <article class="content-card">
+                <h3>Multiplier par 5 rapidement</h3>
+                <p>Multipliez d'abord par 10, puis divisez par 2. C'est souvent plus simple que de multiplier directement par 5.</p>
+                <p><strong>Exemple :</strong> 48 &times; 5 = 48 &times; 10 / 2 = 480 / 2 = <strong>240</strong></p>
+            </article>
 
             <article class="content-card">
-                <h3>Le système métrique : une révolution française</h3>
-                <p>Le système métrique est né pendant la Révolution française, en 1795. Les révolutionnaires voulaient un système de mesure universel, rationnel et basé sur la nature, pour remplacer les centaines d'unités locales qui variaient d'une région à l'autre.</p>
-                <h4>Les principes fondateurs</h4>
+                <h3>Calculer un pourcentage</h3>
+                <p>X% de Y est identique à Y% de X. Choisissez le calcul le plus simple. De plus, 10 % d'un nombre = ce nombre ÷ 10.</p>
+                <p><strong>Exemple :</strong> 8 % de 50 = 50 % de 8 = <strong>4</strong></p>
+            </article>
+
+            <article class="content-card">
+                <h3>La règle des 72</h3>
+                <p>Pour estimer le temps de doublement d'un investissement, divisez 72 par le taux d'intérêt annuel.</p>
+                <p><strong>Exemple :</strong> À 6 % par an, un investissement double en 72 / 6 = <strong>12 ans</strong></p>
+            </article>
+
+            <article class="content-card">
+                <h3>Multiplier par 11</h3>
+                <p>Pour un nombre à deux chiffres : additionnez les deux chiffres et placez le résultat entre eux.</p>
+                <p><strong>Exemple :</strong> 36 &times; 11 = 3_(3+6)_6 = <strong>396</strong>. Pour 85 : 8_(13)_5 = <strong>935</strong></p>
+            </article>
+        </div>
+    </section>
+
+    <!-- =============================================
+         PRACTICAL USE CASES
+         ============================================= -->
+    <section class="content-section">
+        <h2>Cas pratiques d'utilisation des conversions</h2>
+        <p>Les conversions d'unités ont des applications concrètes dans de nombreux domaines du quotidien. Voici des exemples pratiques.</p>
+
+        <div class="content-grid">
+            <article class="content-card">
+                <h3>En cuisine et pâtisserie</h3>
+                <p>Les recettes internationales utilisent souvent des unités différentes. Une recette américaine peut demander des cups ou des ounces.</p>
+                <h4>Conversions courantes en cuisine</h4>
                 <ul>
-                    <li><strong>Le mètre</strong> fut défini comme la dix-millionième partie du quart du méridien terrestre (la distance du pôle Nord à l'équateur passant par Paris).</li>
-                    <li><strong>Le kilogramme</strong> fut défini comme la masse d'un litre d'eau pure à 4°C.</li>
-                    <li><strong>Le système décimal</strong> : toutes les unités sont liées par des puissances de 10 (kilo = 1000, centi = 0,01, milli = 0,001).</li>
+                    <li><strong>1 cup</strong> = 240 ml de liquide ou ~125 g de farine</li>
+                    <li><strong>1 tablespoon</strong> = 15 ml</li>
+                    <li><strong>1 teaspoon</strong> = 5 ml</li>
+                    <li><strong>1 stick de beurre</strong> = 113 g</li>
+                    <li><strong>350 °F</strong> = 175 °C (four moyen)</li>
                 </ul>
-                <p>Aujourd'hui, le Système international d'unités (SI), héritier du système métrique, est utilisé officiellement par tous les pays du monde sauf trois : les États-Unis, le Liberia et la Birmanie.</p>
             </article>
 
             <article class="content-card">
-                <h3>Le système impérial : un héritage britannique</h3>
-                <p>Le système impérial trouve ses racines dans les unités utilisées en Angleterre depuis le Moyen Âge. Contrairement au système métrique, ces unités sont souvent basées sur des références humaines ou pratiques.</p>
-                <h4>Origines des unités impériales</h4>
+                <h3>Pour les voyages internationaux</h3>
+                <p>Aux États-Unis, les distances sont en miles, les températures en Fahrenheit, et le carburant se vend au gallon.</p>
+                <h4>Conversions utiles en voyage</h4>
                 <ul>
-                    <li><strong>Le pouce (inch)</strong> correspondait à la largeur du pouce d'un homme adulte.</li>
-                    <li><strong>Le pied (foot)</strong> était basé sur la longueur d'un pied humain (environ 30 cm).</li>
-                    <li><strong>Le yard</strong> aurait été défini comme la distance entre le nez du roi Henri Ier et le bout de son pouce, bras tendu.</li>
-                    <li><strong>Le mile</strong> vient du latin « mille passus » (mille pas), soit 1000 doubles pas d'un légionnaire romain.</li>
-                    <li><strong>La livre (pound)</strong> dérive de la livre romaine (libra), d'où le symbole « lb ».</li>
+                    <li><strong>60 mph</strong> ≈ 97 km/h (limite autoroute US)</li>
+                    <li><strong>100 miles</strong> ≈ 161 km</li>
+                    <li><strong>1 gallon US</strong> = 3,78 litres</li>
+                    <li><strong>70 °F</strong> ≈ 21 °C (température confortable)</li>
+                    <li><strong>50 lbs</strong> = 22,7 kg (limite bagage typique)</li>
                 </ul>
-                <p>Le Royaume-Uni a officiellement adopté le système métrique en 1965, mais de nombreuses unités impériales restent d'usage courant (miles sur les routes, pintes dans les pubs, stones pour le poids corporel).</p>
             </article>
 
             <article class="content-card">
-                <h3>Les échelles de température</h3>
-                <p>Les trois principales échelles de température ont été inventées à des époques et pour des raisons différentes.</p>
-                <h4>Daniel Gabriel Fahrenheit (1724)</h4>
-                <p>Le physicien allemand Fahrenheit créa son échelle en utilisant trois points de référence : 0°F pour un mélange de glace, d'eau et de sel (le point le plus froid qu'il pouvait reproduire facilement), 32°F pour le point de congélation de l'eau, et 96°F pour la température du corps humain (légèrement sous-estimée). Cette échelle reste populaire aux États-Unis car elle offre une plus grande précision pour les températures quotidiennes sans utiliser de décimales.</p>
-                <h4>Anders Celsius (1742)</h4>
-                <p>L'astronome suédois Celsius proposa une échelle basée sur deux points facilement reproductibles : 0°C pour l'ébullition de l'eau et 100°C pour sa congélation. L'échelle fut inversée après sa mort pour donner la version actuelle. Sa simplicité (0 = gel, 100 = ébullition) en fit le standard mondial.</p>
-                <h4>Lord Kelvin (1848)</h4>
-                <p>Le physicien britannique William Thomson (Lord Kelvin) proposa une échelle absolue commençant au zéro absolu, la température théorique la plus basse possible où toute agitation moléculaire cesse. 0 K = &minus;273,15°C. Cette échelle est indispensable en sciences car elle permet des calculs thermodynamiques corrects.</p>
-            </article>
-        </section>
-
-        <!-- Glossary Section -->
-        <section class="content-section">
-            <h2>Glossaire des termes de mesure</h2>
-            <p>Ce glossaire vous aidera à comprendre les termes techniques utilisés dans le domaine des mesures et conversions.</p>
-
-            <div class="glossary-grid">
-                <div class="glossary-item">
-                    <h4>Système International (SI)</h4>
-                    <p>Système de mesure moderne basé sur sept unités fondamentales (mètre, kilogramme, seconde, ampère, kelvin, mole, candela). Adopté internationalement en 1960, il est le système légal dans presque tous les pays.</p>
-                </div>
-                <div class="glossary-item">
-                    <h4>Unité de base</h4>
-                    <p>Unité fondamentale d'un système de mesure à partir de laquelle les autres unités sont dérivées. Par exemple, le mètre est l'unité de base de longueur dans le SI.</p>
-                </div>
-                <div class="glossary-item">
-                    <h4>Préfixes SI</h4>
-                    <p>Multiplicateurs standardisés : kilo (10³), méga (10⁶), giga (10⁹), milli (10⁻³), micro (10⁻⁶), nano (10⁻⁹). Permettent d'exprimer facilement des valeurs très grandes ou très petites.</p>
-                </div>
-                <div class="glossary-item">
-                    <h4>Facteur de conversion</h4>
-                    <p>Nombre par lequel on multiplie une valeur pour la convertir d'une unité à une autre. Exemple : le facteur pour convertir des km en miles est 0,621371.</p>
-                </div>
-                <div class="glossary-item">
-                    <h4>Système impérial</h4>
-                    <p>Système de mesure traditionnel utilisé principalement aux États-Unis. Comprend les pouces, pieds, yards, miles, onces, livres, gallons, etc.</p>
-                </div>
-                <div class="glossary-item">
-                    <h4>Masse vs Poids</h4>
-                    <p>La masse (en kg) mesure la quantité de matière et est constante. Le poids (en newtons) est la force exercée par la gravité sur cette masse et varie selon le lieu.</p>
-                </div>
-                <div class="glossary-item">
-                    <h4>Zéro absolu</h4>
-                    <p>Température la plus basse théoriquement possible : 0 K = &minus;273,15°C = &minus;459,67°F. À cette température, les atomes sont pratiquement immobiles.</p>
-                </div>
-                <div class="glossary-item">
-                    <h4>Étalon de mesure</h4>
-                    <p>Référence physique ou définition précise utilisée pour définir une unité. Le mètre est aujourd'hui défini par la distance parcourue par la lumière dans le vide en 1/299 792 458 seconde.</p>
-                </div>
-                <div class="glossary-item">
-                    <h4>Précision vs Exactitude</h4>
-                    <p>La précision indique la reproductibilité d'une mesure (résultats cohérents). L'exactitude indique à quel point la mesure est proche de la valeur réelle.</p>
-                </div>
-                <div class="glossary-item">
-                    <h4>Chiffres significatifs</h4>
-                    <p>Chiffres d'une mesure qui ont un sens physique. Une mesure de 3,14 m a 3 chiffres significatifs. Notre calculatrice affiche jusqu'à 6 décimales pour les conversions.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Additional Conversion Examples -->
-        <section class="content-section">
-            <h2>Exemples de conversions courantes</h2>
-            <p>Voici des tableaux de référence rapide pour les conversions les plus fréquemment recherchées. Utilisez notre convertisseur pour des valeurs personnalisées.</p>
-
-            <article class="content-card">
-                <h3>Températures de référence</h3>
-                <div class="conversion-table">
-                    <table>
-                        <thead>
-                            <tr><th>Description</th><th>Celsius (°C)</th><th>Fahrenheit (°F)</th><th>Kelvin (K)</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>Zéro absolu</td><td>&minus;273,15</td><td>&minus;459,67</td><td>0</td></tr>
-                            <tr><td>Congélation de l'eau</td><td>0</td><td>32</td><td>273,15</td></tr>
-                            <tr><td>Température corporelle</td><td>37</td><td>98,6</td><td>310,15</td></tr>
-                            <tr><td>Ébullition de l'eau</td><td>100</td><td>212</td><td>373,15</td></tr>
-                            <tr><td>Four doux</td><td>150</td><td>302</td><td>423,15</td></tr>
-                            <tr><td>Four moyen</td><td>180</td><td>356</td><td>453,15</td></tr>
-                            <tr><td>Four chaud</td><td>220</td><td>428</td><td>493,15</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </article>
-
-            <article class="content-card">
-                <h3>Distances courantes</h3>
-                <div class="conversion-table">
-                    <table>
-                        <thead>
-                            <tr><th>Kilomètres</th><th>Miles</th><th>Mètres</th><th>Pieds</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>1</td><td>0,621</td><td>1 000</td><td>3 281</td></tr>
-                            <tr><td>5</td><td>3,107</td><td>5 000</td><td>16 404</td></tr>
-                            <tr><td>10</td><td>6,214</td><td>10 000</td><td>32 808</td></tr>
-                            <tr><td>42,195 (marathon)</td><td>26,219</td><td>42 195</td><td>138 435</td></tr>
-                            <tr><td>100</td><td>62,137</td><td>100 000</td><td>328 084</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </article>
-
-            <article class="content-card">
-                <h3>Poids et masses</h3>
-                <div class="conversion-table">
-                    <table>
-                        <thead>
-                            <tr><th>Kilogrammes</th><th>Livres (lbs)</th><th>Grammes</th><th>Onces (oz)</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>0,5</td><td>1,102</td><td>500</td><td>17,64</td></tr>
-                            <tr><td>1</td><td>2,205</td><td>1 000</td><td>35,27</td></tr>
-                            <tr><td>5</td><td>11,02</td><td>5 000</td><td>176,4</td></tr>
-                            <tr><td>10</td><td>22,05</td><td>10 000</td><td>352,7</td></tr>
-                            <tr><td>50</td><td>110,2</td><td>50 000</td><td>1 764</td></tr>
-                            <tr><td>100</td><td>220,5</td><td>100 000</td><td>3 527</td></tr>
-                        </tbody>
-                    </table>
-                </div>
-            </article>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col" id="a-propos">
-                    <h3>À propos de Nexus Calculator Pro</h3>
-                    <p>Nexus Calculator Pro est un outil de calcul et de conversion d'unités en ligne, conçu pour être rapide, précis et accessible à tous. Notre mission est de fournir un service gratuit de qualité qui aide les étudiants, les professionnels et le grand public dans leurs calculs quotidiens. L'outil est développé et maintenu avec passion, et nous nous efforçons de l'améliorer continuellement en ajoutant de nouvelles fonctionnalités et catégories de conversion.</p>
-                </div>
-                <div class="footer-col">
-                    <h3>Liens utiles</h3>
-                    <ul>
-                        <li><a href="#calculatrice">Calculatrice</a></li>
-                        <li><a href="#convertisseur">Convertisseur</a></li>
-                        <li><a href="#guide">Guide d'utilisation</a></li>
-                        <li><a href="#faq">Questions fréquentes</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h3>Contact</h3>
-                    <p>Pour toute question, suggestion ou signalement de bug, n'hésitez pas à nous contacter :</p>
-                    <p><strong>Email :</strong> contact@nexus-calculator.onrender.com</p>
-                    <p>Nous répondons généralement sous 48 heures.</p>
-                </div>
-            </div>
-
-            <div class="footer-section" id="privacy">
-                <h3>Politique de confidentialité</h3>
-                <p>Nexus Calculator Pro respecte votre vie privée. Voici les points essentiels de notre politique :</p>
+                <h3>Bricolage et construction</h3>
+                <p>Les plans de construction peuvent utiliser le système métrique ou impérial. Les vis, tuyaux et bois sont souvent vendus en pouces.</p>
+                <h4>Dimensions courantes</h4>
                 <ul>
-                    <li><strong>Aucune donnée personnelle collectée :</strong> Nous ne demandons ni nom, ni email, ni aucune information personnelle pour utiliser notre outil.</li>
-                    <li><strong>Calculs locaux :</strong> Tous les calculs et conversions sont effectués directement dans votre navigateur. Aucune donnée de calcul n'est transmise à nos serveurs.</li>
-                    <li><strong>Cookies :</strong> Nous utilisons uniquement les cookies nécessaires au fonctionnement du site et ceux de Google AdSense pour afficher des publicités pertinentes. Google peut utiliser des cookies pour personnaliser les annonces en fonction de vos centres d'intérêt. Vous pouvez gérer vos préférences de cookies dans les paramètres de votre navigateur.</li>
-                    <li><strong>Publicité :</strong> Ce site utilise Google AdSense pour afficher des publicités. Google, en tant que fournisseur tiers, utilise des cookies pour diffuser des annonces basées sur les visites précédentes de l'utilisateur sur ce site ou sur d'autres sites. Vous pouvez désactiver l'utilisation de cookies par Google en consultant la page <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Paramètres des annonces Google</a>.</li>
-                    <li><strong>Données analytiques :</strong> Nous pouvons collecter des données anonymes d'utilisation (nombre de visites, pages consultées) afin d'améliorer notre service. Ces données ne permettent pas de vous identifier personnellement.</li>
+                    <li><strong>Contreplaqué 4' &times; 8'</strong> = 1,22 m &times; 2,44 m</li>
+                    <li><strong>Tuyau ½ pouce</strong> : diamètre extérieur ≈ 21 mm</li>
+                    <li><strong>1 pied carré</strong> = 0,093 m²</li>
+                    <li><strong>1 gallon US</strong> de peinture ≈ 3,78 litres</li>
                 </ul>
-                <p>En utilisant Nexus Calculator Pro, vous acceptez cette politique de confidentialité. Pour toute question concernant vos données, contactez-nous à l'adresse indiquée ci-dessus.</p>
-                <p><em>Dernière mise à jour : janvier 2026</em></p>
-            </div>
+            </article>
 
-            <div class="footer-bottom">
-                <p>&copy; 2026 Nexus Calculator Pro. Tous droits réservés. Outil de calcul et de conversion d'unités en ligne.</p>
+            <article class="content-card">
+                <h3>Sport et fitness</h3>
+                <p>Les équipements de sport et applications fitness peuvent utiliser des unités différentes selon leur origine.</p>
+                <h4>Conversions sportives</h4>
+                <ul>
+                    <li><strong>Marathon :</strong> 26,2 miles = 42,195 km</li>
+                    <li><strong>Semi-marathon :</strong> 13,1 miles = 21,1 km</li>
+                    <li><strong>5K :</strong> 5 km = 3,1 miles</li>
+                    <li><strong>45 lbs</strong> = 20,4 kg (disque olympique)</li>
+                    <li><strong>Pace 5:00/km</strong> ≈ 8:03/mile</li>
+                </ul>
+            </article>
+        </div>
+    </section>
+
+    <!-- =============================================
+         HISTORY OF MEASUREMENT
+         ============================================= -->
+    <section class="content-section">
+        <h2>Histoire des systèmes de mesure</h2>
+        <p>Comprendre l'origine des différents systèmes de mesure aide à appréhender pourquoi plusieurs systèmes coexistent aujourd'hui.</p>
+
+        <article class="content-card">
+            <h3>Le système métrique : une révolution française</h3>
+            <p>Le système métrique est né pendant la Révolution française, en 1795. Les révolutionnaires voulaient un système de mesure universel, rationnel et basé sur la nature.</p>
+            <h4>Les principes fondateurs</h4>
+            <ul>
+                <li><strong>Le mètre</strong> fut défini comme la dix-millionième partie du quart du méridien terrestre.</li>
+                <li><strong>Le kilogramme</strong> fut défini comme la masse d'un litre d'eau pure à 4 °C.</li>
+                <li><strong>Le système décimal</strong> : toutes les unités sont liées par des puissances de 10.</li>
+            </ul>
+            <p>Aujourd'hui, le Système international d'unités (SI) est utilisé officiellement par tous les pays du monde sauf trois : les États-Unis, le Liberia et la Birmanie.</p>
+        </article>
+
+        <article class="content-card">
+            <h3>Le système impérial : un héritage britannique</h3>
+            <p>Le système impérial trouve ses racines dans les unités utilisées en Angleterre depuis le Moyen Âge, souvent basées sur des références humaines.</p>
+            <h4>Origines des unités impériales</h4>
+            <ul>
+                <li><strong>Le pouce</strong> correspondait à la largeur du pouce d'un homme adulte.</li>
+                <li><strong>Le pied</strong> était basé sur la longueur d'un pied humain (~30 cm).</li>
+                <li><strong>Le yard</strong> aurait été défini comme la distance entre le nez du roi Henri Ier et le bout de son pouce.</li>
+                <li><strong>Le mile</strong> vient du latin « mille passus » (mille pas de légionnaire romain).</li>
+            </ul>
+        </article>
+
+        <article class="content-card">
+            <h3>Les échelles de température</h3>
+            <h4>Daniel Gabriel Fahrenheit (1724)</h4>
+            <p>Le physicien allemand créa son échelle en utilisant le mélange glace-eau-sel comme 0 °F et la température corporelle humaine comme référence haute. L'échelle reste populaire aux États-Unis.</p>
+            <h4>Anders Celsius (1742)</h4>
+            <p>L'astronome suédois proposa une échelle basée sur 0 °C pour l'ébullition et 100 °C pour la congélation. L'échelle fut inversée après sa mort, donnant la version actuelle.</p>
+            <h4>Lord Kelvin (1848)</h4>
+            <p>William Thomson proposa une échelle absolue commençant au zéro absolu (0 K = &minus;273,15 °C), indispensable pour les calculs thermodynamiques en sciences.</p>
+        </article>
+    </section>
+
+    <!-- =============================================
+         GLOSSARY
+         ============================================= -->
+    <section class="content-section">
+        <h2>Glossaire des termes de mesure</h2>
+        <p>Ce glossaire vous aidera à comprendre les termes techniques utilisés dans le domaine des mesures et conversions.</p>
+
+        <div class="glossary-grid">
+            <div class="glossary-item">
+                <h4>Système International (SI)</h4>
+                <p>Système de mesure moderne basé sur sept unités fondamentales. Adopté internationalement en 1960, il est le système légal dans presque tous les pays.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Unité de base</h4>
+                <p>Unité fondamentale d'un système de mesure à partir de laquelle les autres unités sont dérivées. Par exemple, le mètre est l'unité de base de longueur dans le SI.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Préfixes SI</h4>
+                <p>Multiplicateurs standardisés : kilo (10³), méga (10⁶), giga (10⁹), milli (10⁻³), micro (10⁻⁶), nano (10⁻⁹).</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Facteur de conversion</h4>
+                <p>Nombre par lequel on multiplie une valeur pour la convertir d'une unité à une autre. Exemple : pour convertir des km en miles, on multiplie par 0,621371.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Système impérial</h4>
+                <p>Système de mesure traditionnel utilisé principalement aux États-Unis. Comprend les pouces, pieds, yards, miles, onces, livres, gallons, etc.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Masse vs Poids</h4>
+                <p>La masse (en kg) mesure la quantité de matière et est constante. Le poids (en newtons) est la force exercée par la gravité sur cette masse et varie selon le lieu.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Zéro absolu</h4>
+                <p>Température la plus basse théoriquement possible : 0 K = &minus;273,15 °C = &minus;459,67 °F. À cette température, les atomes sont pratiquement immobiles.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Précision vs Exactitude</h4>
+                <p>La précision indique la reproductibilité d'une mesure. L'exactitude indique à quel point la mesure est proche de la valeur réelle.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Étalon de mesure</h4>
+                <p>Référence précise utilisée pour définir une unité. Le mètre est défini par la distance parcourue par la lumière dans le vide en 1/299 792 458 seconde.</p>
+            </div>
+            <div class="glossary-item">
+                <h4>Chiffres significatifs</h4>
+                <p>Chiffres d'une mesure qui ont un sens physique. Notre calculatrice affiche jusqu'à 12 chiffres significatifs avec suppression automatique du bruit flottant.</p>
             </div>
         </div>
-    </footer>
+    </section>
 
-    <!-- JavaScript -->
-    <script src="script.js?v=5"></script>
+    <!-- =============================================
+         REFERENCE TABLES
+         ============================================= -->
+    <section class="content-section">
+        <h2>Exemples de conversions courantes</h2>
+        <p>Tableaux de référence rapide pour les conversions les plus fréquemment recherchées.</p>
+
+        <article class="content-card">
+            <h3>Températures de référence</h3>
+            <div class="conversion-table">
+                <table>
+                    <thead>
+                        <tr><th>Description</th><th>Celsius (°C)</th><th>Fahrenheit (°F)</th><th>Kelvin (K)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Zéro absolu</td><td>&minus;273,15</td><td>&minus;459,67</td><td>0</td></tr>
+                        <tr><td>Congélation de l'eau</td><td>0</td><td>32</td><td>273,15</td></tr>
+                        <tr><td>Température corporelle</td><td>37</td><td>98,6</td><td>310,15</td></tr>
+                        <tr><td>Ébullition de l'eau</td><td>100</td><td>212</td><td>373,15</td></tr>
+                        <tr><td>Four doux</td><td>150</td><td>302</td><td>423,15</td></tr>
+                        <tr><td>Four moyen</td><td>180</td><td>356</td><td>453,15</td></tr>
+                        <tr><td>Four chaud</td><td>220</td><td>428</td><td>493,15</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <article class="content-card">
+            <h3>Distances courantes</h3>
+            <div class="conversion-table">
+                <table>
+                    <thead>
+                        <tr><th>Kilomètres</th><th>Miles</th><th>Mètres</th><th>Pieds</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td>0,621</td><td>1 000</td><td>3 281</td></tr>
+                        <tr><td>5</td><td>3,107</td><td>5 000</td><td>16 404</td></tr>
+                        <tr><td>10</td><td>6,214</td><td>10 000</td><td>32 808</td></tr>
+                        <tr><td>42,195 (marathon)</td><td>26,219</td><td>42 195</td><td>138 435</td></tr>
+                        <tr><td>100</td><td>62,137</td><td>100 000</td><td>328 084</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+        <article class="content-card">
+            <h3>Poids et masses</h3>
+            <div class="conversion-table">
+                <table>
+                    <thead>
+                        <tr><th>Kilogrammes</th><th>Livres (lbs)</th><th>Grammes</th><th>Onces (oz)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>0,5</td><td>1,102</td><td>500</td><td>17,64</td></tr>
+                        <tr><td>1</td><td>2,205</td><td>1 000</td><td>35,27</td></tr>
+                        <tr><td>5</td><td>11,02</td><td>5 000</td><td>176,4</td></tr>
+                        <tr><td>10</td><td>22,05</td><td>10 000</td><td>352,7</td></tr>
+                        <tr><td>50</td><td>110,2</td><td>50 000</td><td>1 764</td></tr>
+                        <tr><td>100</td><td>220,5</td><td>100 000</td><td>3 527</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+    </section>
+
+</main>
+
+<!-- =============================================
+     FOOTER
+     ============================================= -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col" id="a-propos">
+                <h3>À propos</h3>
+                <p>Nexus Calculator Pro est un outil de calcul et de conversion d'unités en ligne, conçu pour être rapide, précis et accessible à tous. Notre mission est de fournir un service gratuit qui aide les étudiants, les professionnels et le grand public dans leurs calculs quotidiens.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Liens utiles</h3>
+                <ul>
+                    <li><a href="#calculatrice" data-nav-tab="calc">Calculatrice</a></li>
+                    <li><a href="#calculatrice" data-nav-tab="convert">Convertisseur</a></li>
+                    <li><a href="#guide">Guide d'utilisation</a></li>
+                    <li><a href="#faq">Questions fréquentes</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact</h3>
+                <p>Pour toute question ou suggestion :</p>
+                <p><strong>Email :</strong> contact@nexus-calculator.onrender.com</p>
+                <p>Nous répondons généralement sous 48 heures.</p>
+            </div>
+        </div>
+
+        <div class="footer-section" id="privacy">
+            <h3>Politique de confidentialité</h3>
+            <p>Nexus Calculator Pro respecte votre vie privée. Voici les points essentiels :</p>
+            <ul>
+                <li><strong>Aucune donnée personnelle collectée :</strong> Aucun nom, email ni information personnelle n'est requis pour utiliser l'outil.</li>
+                <li><strong>Calculs locaux :</strong> Tous les calculs et conversions sont effectués dans votre navigateur. Aucune donnée n'est transmise à nos serveurs.</li>
+                <li><strong>Stockage local :</strong> L'historique de conversion est conservé dans le localStorage de votre navigateur et peut être effacé à tout moment.</li>
+                <li><strong>Publicité :</strong> Ce site utilise des scripts publicitaires tiers qui peuvent déposer des cookies pour diffuser des annonces. Vous pouvez gérer vos préférences de cookies dans les paramètres de votre navigateur.</li>
+                <li><strong>Données analytiques :</strong> Nous pouvons collecter des données anonymes d'utilisation afin d'améliorer notre service. Ces données ne permettent pas de vous identifier personnellement.</li>
+            </ul>
+            <p>En utilisant Nexus Calculator Pro, vous acceptez cette politique de confidentialité.</p>
+            <p><em>Dernière mise à jour : janvier 2026</em></p>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nexus Calculator Pro. Tous droits réservés.</p>
+            <div class="footer-brand">
+                <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16.5 3L7 17h7.5L13 25l10-14h-7.5z" fill="#00e5ff" opacity=".6"/>
+                </svg>
+                <span style="color:var(--text-muted);font-size:12px">Nexus Calculator Pro</span>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js?v=6"></script>
 </body>
 </html>
