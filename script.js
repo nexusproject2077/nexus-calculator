@@ -294,6 +294,7 @@ function fmtConv(n) {
 }
 
 function convert(addHist = true) {
+    document.getElementById('fxStatus').textContent='';
     const raw = cvInput.value.trim();
     let v;try{v=raw===''?0:safeCalc(raw);}catch{v=NaN;}
     if (!Number.isFinite(v)) { resDisp.textContent = '—'; resUnit.textContent = ''; return; }
@@ -314,7 +315,7 @@ function convert(addHist = true) {
     resUnit.textContent = to;
     document.getElementById('fxStatus').textContent=cat==='currency'?'Taux BCE : '+fxDate:'';
 
-    if (addHist && raw !== '' && from !== to) {
+    if (addHist && raw !== '' && from !== to && Number.isFinite(result)) {
         addConvHistory(`${v} ${from} → ${fmt} ${to}`);
     }
 }
@@ -337,9 +338,7 @@ function renderHistory() {
         el.innerHTML = '<div class="history-empty">Aucun historique</div>';
         return;
     }
-    el.innerHTML = convHistory.map((h, i) =>
-        `<div class="history-item" data-i="${i}">${h}</div>`
-    ).join('');
+    el.replaceChildren();convHistory.forEach((h,i)=>{const item=document.createElement('div');item.className='history-item';item.dataset.i=i;item.textContent=h;el.append(item);});
     el.querySelectorAll('.history-item').forEach(item => {
         item.addEventListener('click', () => {
             const m = convHistory[+item.dataset.i].match(/^(-?[\d.e+\-]+)/);
@@ -449,8 +448,8 @@ const notes=document.getElementById('mathNotes');try{notes.value=localStorage.ge
 document.getElementById('notesEval').addEventListener('click',()=>{const line=notes.value.split('\n').filter(x=>x.trim()).pop()||'';try{const result=fmtNum(safeCalc(line));notes.value+='\n= '+result+'\n';notes.dispatchEvent(new Event('input'));saveCalcHistory(line,result);}catch{document.getElementById('notesStatus').textContent='Expression invalide';}});
 const unitDialog=document.getElementById('unitDialog'),unitSearch=document.getElementById('unitSearch'),unitCategories=document.getElementById('unitCategories'),unitList=document.getElementById('unitList');
 let unitSide='from',draftCat='length',draftUnit='';
-function drawUnits(){unitCategories.replaceChildren();for(const o of catEl.options){const b=document.createElement('button');b.type='button';b.textContent=o.textContent;b.setAttribute('aria-pressed',String(o.value===draftCat));b.onclick=()=>{draftCat=o.value;draftUnit=Object.keys(UNITS[draftCat])[0];unitSearch.value='';drawUnits();};unitCategories.append(b);}const q=unitSearch.value.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');unitList.replaceChildren();for(const [k,d] of Object.entries(UNITS[draftCat])){if(!(d.n+' '+k).toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q))continue;const b=document.createElement('button');b.type='button';b.className='unit-choice';b.setAttribute('aria-pressed',String(k===draftUnit));const name=document.createElement('span'),symbol=document.createElement('small');name.textContent=d.n;symbol.textContent=k;b.append(name,symbol);b.onclick=()=>{draftUnit=k;drawUnits();};unitList.append(b);}if(!unitList.children.length)unitList.textContent='Aucune unité trouvée';}
-function openUnits(side){unitSide=side;draftCat=catEl.value;draftUnit=(side==='from'?fromEl:toEl).value;unitSearch.value='';drawUnits();unitDialog.showModal();}
+function drawUnits(){const scroll=unitCategories.scrollLeft;unitCategories.replaceChildren();for(const o of catEl.options){const b=document.createElement('button');b.type='button';b.textContent=o.textContent;b.setAttribute('aria-pressed',String(o.value===draftCat));b.onclick=()=>{draftCat=o.value;draftUnit=Object.keys(UNITS[draftCat])[0];unitSearch.value='';drawUnits();};unitCategories.append(b);}unitCategories.scrollLeft=scroll;const q=unitSearch.value.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');unitList.replaceChildren();for(const [k,d] of Object.entries(UNITS[draftCat])){if(!(d.n+' '+k).toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q))continue;const b=document.createElement('button');b.type='button';b.className='unit-choice';b.setAttribute('aria-pressed',String(k===draftUnit));const name=document.createElement('span'),symbol=document.createElement('small');name.textContent=d.n;symbol.textContent=k;b.append(name,symbol);b.onclick=()=>{draftUnit=k;drawUnits();};unitList.append(b);}if(!unitList.children.length)unitList.textContent='Aucune unité trouvée';}
+function openUnits(side){unitSide=side;draftCat=catEl.value;draftUnit=(side==='from'?fromEl:toEl).value;unitSearch.value='';drawUnits();unitDialog.showModal();unitCategories.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});}
 document.getElementById('pickFrom').onclick=()=>openUnits('from');document.getElementById('pickTo').onclick=()=>openUnits('to');unitSearch.oninput=drawUnits;document.getElementById('confirmUnit').onclick=()=>{if(catEl.value!==draftCat){catEl.value=draftCat;updateUnits();}const target=unitSide==='from'?fromEl:toEl;target.value=draftUnit;convert(false);unitDialog.close();};document.getElementById('cancelUnit').onclick=()=>unitDialog.close();
 function refreshUnitLabels(){document.getElementById('pickFrom').textContent=fromEl.value+' ⌄';document.getElementById('pickTo').textContent=toEl.value+' ⌄';}
 new MutationObserver(refreshUnitLabels).observe(resDisp,{childList:true,characterData:true,subtree:true});for(const el of [catEl,fromEl,toEl,swapEl,document.getElementById('confirmUnit')])el.addEventListener('click',refreshUnitLabels);refreshUnitLabels();
