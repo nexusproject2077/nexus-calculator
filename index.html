@@ -18,13 +18,16 @@
     <meta property="og:url" content="https://nexus-calculator.onrender.com/">
 
     <!-- Favicon SVG -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d1220'/><path d='M18.5 3L8 17h7.5L14 29l10-16H16.5z' fill='%2300e5ff'/></svg>">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2317171A'/><path d='M18.5 3L8 17h7.5L14 29l10-16H16.5z' fill='%23ffffff'/></svg>">
 
-    <link rel="stylesheet" href="styles.css?v=6">
+    <link rel="stylesheet" href="styles.css?v=7">
 
     <!-- Publicité -->
     <script src="https://pl28922280.effectivegatecpm.com/87/d3/e1/87d3e1562ad7bca5bf357e213c0f5f1b.js"></script>
-</head>
+<style>
+:root{color-scheme:dark;--primary:#fff;--primary-dim:#242424;--primary-glow:transparent;--secondary:#fff;--secondary-dim:#242424;--accent:#fff;--dark:#000;--surface-0:#000;--surface-1:#17171a;--surface-2:#242426;--surface-3:#303033;--border:#29292c;--border-bright:#555;--text:#fff;--text-dim:#a1a1aa;--text-muted:#a1a1aa;--success:#fff;--error:#fff;--warning:#fff;--shadow-sm:none;--shadow-md:none;--shadow-lg:none}
+body{background:#000;color:#fff;font-family:system-ui,sans-serif}body::before{display:none}.main-nav{position:static;background:#000;border:0;backdrop-filter:none}.nav-inner{max-width:520px;height:56px;padding:0 16px}.nav-brand{color:#fff}.nav-title{background:none;-webkit-text-fill-color:#fff;color:#fff}.nav-logo-icon{width:22px;height:22px}main.container{max-width:520px;padding:0 16px 24px;margin:auto}.tool-section{margin:0;padding:0}.tool-card{background:#000;border:0;box-shadow:none;padding:0;max-width:none}.tabs{background:#17171a;border:0;padding:4px;gap:4px;border-radius:14px}.tab{background:none;color:#a1a1aa;border:0;border-radius:10px;box-shadow:none}.tab.active{background:#303033;color:#fff;box-shadow:none}.view.active{padding:0}.calc-display-area{background:#000;border:0;box-shadow:none;padding:14px 4px;margin:0;min-height:110px}.calc-display-header{margin:0}.display-label{display:none}.calc-display{color:#fff;font-size:clamp(32px,8vw,48px);font-family:inherit;overflow-wrap:anywhere}.calc-preview{color:#a1a1aa;font-size:22px;font-family:inherit}.sci-row,.calc-grid{gap:8px}.calc-btn,.calc-btn.sci,.calc-btn.function,.calc-btn.operator,.calc-btn.clear{background:#17171a;color:#fff;border:0;box-shadow:none;border-radius:16px;height:clamp(44px,7.5dvh,66px);min-height:0}.calc-btn.sci{height:40px;color:#a1a1aa}.calc-btn.operator,.calc-btn.function,.calc-btn.clear{background:#28282b}.calc-btn.equals{background:#fff;color:#000;border:0;box-shadow:none}.calc-btn:hover,.calc-btn:active,.calc-btn.pressed{filter:brightness(1.25);box-shadow:none}.keyboard-hint{display:none}.converter-body{padding:16px 0;gap:14px}.converter-body select,.converter-input,.result-card,.swap-btn{background:#17171a;color:#fff;border:1px solid #29292c;box-shadow:none;border-radius:14px}.result-value,.result-unit{color:#fff}.history,.guides-panel{background:#17171a;border:0;border-radius:14px;padding:12px 16px;margin:12px 0}.history summary,.guides-panel summary{cursor:pointer;color:#a1a1aa;font-size:14px}.history-header{margin-top:12px}.history-title{display:none}.guides-panel .content-section{margin:20px 0;padding:0}.guides-panel .content-grid,.guides-panel .footer-grid,.guides-panel .glossary-grid{grid-template-columns:1fr}.guides-panel .site-footer{background:none;border:0;padding:0}.guides-panel .container{padding:0}.conversion-table{overflow-x:auto}.ad-native-banner{margin:12px 0}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style></head>
 <body>
 
 <!-- =============================================
@@ -34,42 +37,22 @@
     <div class="nav-inner">
         <a href="#calculatrice" class="nav-brand">
             <svg class="nav-logo-icon" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M16.5 3L7 17h7.5L13 25l10-14h-7.5z" fill="url(#logoGrad)"/>
-                <defs>
-                    <linearGradient id="logoGrad" x1="7" y1="3" x2="23" y2="25" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#00e5ff"/>
-                        <stop offset="100%" stop-color="#ff2d78"/>
-                    </linearGradient>
-                </defs>
+                <path d="M16.5 3L7 17h7.5L13 25l10-14h-7.5z" fill="currentColor"/>
+                
             </svg>
             <span class="nav-title">Nexus Calculator Pro</span>
         </a>
 
-        <nav class="nav-links" id="navLinks">
-            <a href="#calculatrice" class="nav-link" data-nav-tab="calc">Calculatrice</a>
-            <a href="#calculatrice" class="nav-link" data-nav-tab="convert">Convertisseur</a>
-            <a href="#guide" class="nav-link">Guide</a>
-            <a href="#faq" class="nav-link">FAQ</a>
-            <a href="#a-propos" class="nav-link">À propos</a>
-        </nav>
+        
 
-        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
-            <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 3.5h16M1 9h16M1 14.5h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-        </button>
+        
     </div>
 </nav>
 
 <!-- =============================================
      HERO
      ============================================= -->
-<header class="hero-section">
-    <div class="container">
-        <h1>Calculatrice & Convertisseur d'Unités Gratuit en Ligne</h1>
-        <p class="hero-subtitle">Effectuez vos calculs et conversions instantanément. Supporte le clavier, conserve votre historique, et fonctionne entièrement dans votre navigateur — sans inscription, sans limites.</p>
-    </div>
-</header>
+
 
 <main class="container">
 
@@ -266,7 +249,7 @@
                     </div>
 
                     <!-- History -->
-                    <div class="history">
+                    <details class="history"><summary>Historique récent</summary>
                         <div class="history-header">
                             <span class="history-title">Historique récent</span>
                             <button class="clear-hist-btn" id="clearHistBtn" title="Effacer l'historique">
@@ -279,10 +262,9 @@
                         <div id="historyList">
                             <div class="history-empty">Aucun historique</div>
                         </div>
-                    </div>
-
-                </div>
-            </div><!-- /convertView -->
+                    </details>
+</div>
+</div><!-- /convertView -->
 
         </div><!-- /tool-card -->
     </section>
@@ -296,7 +278,8 @@
     <!-- =============================================
          GUIDE SECTION
          ============================================= -->
-    <section id="guide" class="content-section">
+    <details class="guides-panel"><summary>Guides &amp; infos</summary>
+<section id="guide" class="content-section">
         <h2>Comment utiliser Nexus Calculator Pro</h2>
 
         <div class="content-grid">
@@ -777,7 +760,7 @@
         </article>
     </section>
 
-</main>
+
 
 <!-- =============================================
      FOOTER
@@ -824,13 +807,13 @@
             <p>&copy; 2026 Nexus Calculator Pro. Tous droits réservés.</p>
             <div class="footer-brand">
                 <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M16.5 3L7 17h7.5L13 25l10-14h-7.5z" fill="#00e5ff" opacity=".6"/>
+                    <path d="M16.5 3L7 17h7.5L13 25l10-14h-7.5z" fill="#ffffff" opacity=".6"/>
                 </svg>
                 <span style="color:var(--text-muted);font-size:12px">Nexus Calculator Pro</span>
             </div>
         </div>
     </div>
-</footer>
+</footer></details></main>
 
 <script src="script.js?v=6"></script>
 </body>
