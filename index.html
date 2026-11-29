@@ -77,6 +77,12 @@ main>.ad-native-banner{display:none}
 .calc-history-entry strong{font-size:26px;font-weight:500;color:#fff;max-width:100%}.calc-history-entry span{max-width:100%}.calc-history-entry:hover,.calc-history-entry:active{background:#242426}.calc-history-empty{text-align:center;padding:32px 0;color:#a1a1aa}
 @media(min-width:601px){#calcHistoryDialog{inset:0;margin:auto;border-radius:24px;max-height:70dvh;padding:18px 16px}} @media(display-mode:standalone){#calcHistoryDialog{padding-bottom:calc(env(safe-area-inset-bottom, 0px) + 16px)}} @media(max-width:600px) and (max-height:450px){#calcHistoryDialog{max-height:65dvh;padding-bottom:calc(env(safe-area-inset-bottom, 0px) + 16px)}}
 @media(max-width:600px){.nav-inner{gap:8px}.nav-brand{gap:6px}.nav-actions{gap:6px}}
+</style><style>
+[hidden]{display:none!important}.tabs{display:none!important}.nav-actions{position:relative}#modeMenu{position:absolute;right:0;top:48px;width:230px;background:#17171a;border:1px solid #303033;border-radius:20px;padding:8px;z-index:20}#modeMenu button{display:block;width:100%;text-align:left;background:none;border:0;color:white;padding:14px;font:inherit;border-radius:12px}#modeMenu button[aria-pressed=true]{background:#303033}#modeMenu button[aria-pressed=true]::after{content:'✓';float:right}
+body[data-mode=basic] .sci-row{display:none}body[data-mode=notes] #calcView{display:none!important}#notesPanel{display:flex;flex-direction:column;gap:12px;flex:1;min-height:0}#mathNotes{flex:1;min-height:150px;background:#17171a;color:white;border:0;border-radius:16px;padding:16px;font:inherit;font-size:16px}#notesEval{background:white;color:black;border:0;border-radius:12px;padding:12px}
+.convert-display{display:flex;flex-direction:column;justify-content:flex-end;min-height:0;gap:6px;padding:8px 0}.convert-line{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0}.convert-line input,#resultDisplay{min-width:0;flex:1;width:100%;background:none;border:0;color:white;text-align:right;font-size:clamp(22px,7vw,42px);font-family:inherit;overflow:hidden;text-overflow:ellipsis}.convert-line input::placeholder{color:white}#resultDisplay{color:#a1a1aa}.unit-pick,#swapBtn{background:none;color:white;border:0;font:inherit;padding:8px;min-height:36px}.unit-pick{max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.convert-divider{display:flex;align-items:center;gap:10px}.convert-divider span{flex:1;height:1px;background:#303033}#fxStatus{color:#a1a1aa;text-align:right;font-size:11px}.convert-key{background:#17171a;color:white;border:0;border-radius:16px;font-size:26px;min-height:48px;touch-action:manipulation}.convert-key:nth-child(4n),.convert-key:nth-child(-n+3){background:#28282b}.convert-key.equals{background:white;color:black}
+#unitDialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(100%,520px);height:85dvh;max-height:85dvh;max-width:100%;background:#17171a;color:white;border:1px solid #303033;border-radius:24px;padding:12px 16px;overflow:hidden}#unitDialog[open]{display:flex;flex-direction:column;gap:10px}#unitDialog::backdrop{background:#000b}#unitDialog header{display:flex;align-items:center;justify-content:space-between;flex-shrink:0}#unitDialog header button{border:0;border-radius:50%;width:44px;height:44px;background:#303033;color:white;font-size:22px}#unitDialog #confirmUnit{background:white;color:black}#unitCategories{display:flex;overflow-x:auto;gap:6px;flex-shrink:0;scrollbar-width:none;touch-action:pan-x}#unitCategories button{white-space:nowrap;background:none;color:#a1a1aa;border:0;padding:10px 12px;border-radius:20px;font:inherit}#unitCategories button[aria-pressed=true]{background:white;color:black}#unitList{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}.unit-choice{display:flex;flex-direction:column;align-items:flex-start;width:100%;background:none;color:white;border:0;border-bottom:1px solid #303033;padding:12px;font:inherit;touch-action:pan-y}.unit-choice small{color:#a1a1aa}.unit-choice[aria-pressed=true]{background:#303033;border-radius:10px}#unitSearch{background:#303033;color:white;border:0;border-radius:20px;padding:12px;font-size:16px;flex-shrink:0;width:100%}
+@media(max-width:600px){body[data-mode=basic] #calcView.active{grid-template-rows:minmax(64px,1fr) minmax(0,3fr)}#convertView.active{display:grid;grid-template-rows:minmax(100px,1fr) minmax(0,3fr);overflow:hidden}.convert-key{height:100%;min-height:0;font-size:clamp(20px,6vw,32px)}#unitDialog{height:85dvh;max-height:85dvh;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}}
 </style></head>
 <body>
 
@@ -91,7 +97,7 @@ main>.ad-native-banner{display:none}
                 
             </svg>
             <span class="nav-title">Nexus Calculator Pro</span>
-        </a><div class="nav-actions"><button type="button" class="info-trigger" id="openCalcHistory" aria-label="Historique des calculs" title="Historique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12H7.5"/></svg></button><button type="button" class="info-trigger" id="openInfo" aria-label="Guides et informations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></button></div></div>
+        </a><div class="nav-actions"><button class="info-trigger" id="modeButton" aria-label="Modes" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8 7h8M8 12h2m4 0h2m-8 4h2m4 0h2"/></svg></button><div id="modeMenu" hidden><button data-mode="basic">Élémentaire</button><button data-mode="scientific">Scientifique</button><button data-mode="notes">Notes mathématiques</button><button data-mode="convert">Convertir</button></div><button type="button" class="info-trigger" id="openCalcHistory" aria-label="Historique des calculs" title="Historique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12H7.5"/></svg></button><button type="button" class="info-trigger" id="openInfo" aria-label="Guides et informations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></button></div></div>
 </nav>
 
 <!-- =============================================
@@ -228,88 +234,7 @@ main>.ad-native-banner{display:none}
             <!-- =============================================
                  CONVERTER VIEW
                  ============================================= -->
-            <div class="view" id="convertView" data-view="convert">
-                <div class="converter-body">
-
-                    <!-- Category -->
-                    <div>
-                        <div class="field-label">Catégorie</div>
-                        <select id="category">
-                            <option value="length">Longueur</option>
-                            <option value="area">Aire</option>
-                            <option value="volume">Volume</option>
-                            <option value="mass">Masse</option>
-                            <option value="temperature">Température</option>
-                            <option value="speed">Vitesse</option>
-                            <option value="time">Temps</option>
-                            <option value="data">Données numériques</option>
-                        </select>
-                    </div>
-
-                    <!-- Value input -->
-                    <div>
-                        <div class="field-label">Valeur à convertir</div>
-                        <input
-                            type="number"
-                            class="converter-input"
-                            id="converterInput"
-                            placeholder="0"
-                            inputmode="decimal"
-                            autocomplete="off"
-                        >
-                    </div>
-
-                    <!-- Units row -->
-                    <div class="units-row">
-                        <div class="field">
-                            <div class="field-label">De</div>
-                            <select id="fromUnit"></select>
-                        </div>
-                        <button class="swap-btn" id="swapBtn" title="Inverser les unités" aria-label="Inverser les unités">
-                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M7 4v16M7 20l-3-3m3 3l3-3M17 20V4M17 4l3 3m-3-3l-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                        </button>
-                        <div class="field">
-                            <div class="field-label">Vers</div>
-                            <select id="toUnit"></select>
-                        </div>
-                    </div>
-
-                    <!-- Result -->
-                    <div class="result-card">
-                        <div class="result-card-header">
-                            <span class="field-label" style="margin-bottom:0">Résultat</span>
-                            <button class="copy-btn" id="copyConvBtn" title="Copier le résultat" aria-label="Copier le résultat">
-                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
-                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="1.5"/>
-                                </svg>
-                            </button>
-                        </div>
-                        <div class="result-value-row">
-                            <span class="result-value" id="resultDisplay">—</span>
-                            <span class="result-unit" id="resultUnit"></span>
-                        </div>
-                    </div>
-
-                    <!-- History -->
-                    <details class="history"><summary>Historique récent</summary>
-                        <div class="history-header">
-                            <span class="history-title">Historique récent</span>
-                            <button class="clear-hist-btn" id="clearHistBtn" title="Effacer l'historique">
-                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                                Effacer
-                            </button>
-                        </div>
-                        <div id="historyList">
-                            <div class="history-empty">Aucun historique</div>
-                        </div>
-                    </details>
-</div>
-</div><!-- /convertView -->
+            <div class="view" id="convertView" data-view="convert"><div class="convert-display"><div class="convert-line"><input id="converterInput" type="text" inputmode="none" placeholder="0" aria-label="Expression à convertir"><button id="pickFrom" class="unit-pick"></button></div><div class="convert-divider"><button id="swapBtn" aria-label="Inverser les unités">⇅</button><span></span></div><div class="convert-line"><span id="resultDisplay">0</span><button id="pickTo" class="unit-pick"></button></div><small id="fxStatus"></small><div hidden><select id="category"><option value="angle">Angle</option><option value="area">Superficie</option><option value="currency">Devise</option><option value="data">Données</option><option value="energy">Énergie</option><option value="force">Force</option><option value="fuel">Carburant</option><option value="length">Longueur</option><option value="power">Puissance</option><option value="pressure">Pression</option><option value="speed">Vitesse</option><option value="temperature">Température</option><option value="time">Temps</option><option value="volume">Volume</option><option value="mass">Poids</option></select><select id="fromUnit"></select><select id="toUnit"></select><span id="resultUnit"></span><button id="copyConvBtn"></button><div id="historyList"></div><button id="clearHistBtn"></button></div></div><div class="calc-grid" id="convertPad"><button class="convert-key " data-key="C">C</button><button class="convert-key " data-key="(">(</button><button class="convert-key " data-key=")">)</button><button class="convert-key " data-key="/">÷</button><button class="convert-key " data-key="7">7</button><button class="convert-key " data-key="8">8</button><button class="convert-key " data-key="9">9</button><button class="convert-key " data-key="*">×</button><button class="convert-key " data-key="4">4</button><button class="convert-key " data-key="5">5</button><button class="convert-key " data-key="6">6</button><button class="convert-key " data-key="-">−</button><button class="convert-key " data-key="1">1</button><button class="convert-key " data-key="2">2</button><button class="convert-key " data-key="3">3</button><button class="convert-key " data-key="+">+</button><button class="convert-key " data-key="⌫">⌫</button><button class="convert-key " data-key="0">0</button><button class="convert-key " data-key=".">.</button><button class="convert-key equals" data-key="=">=</button></div></div><section id="notesPanel" hidden><textarea id="mathNotes" placeholder="Écris tes notes et tes calculs…" aria-label="Notes mathématiques"></textarea><button id="notesEval">Calculer la dernière ligne</button><small id="notesStatus"></small></section>
 
         </div><!-- /tool-card -->
     </section>
@@ -861,7 +786,7 @@ main>.ad-native-banner{display:none}
 </footer></details></dialog></main>
 
 <dialog id="calcHistoryDialog" aria-labelledby="calcHistoryTitle"><div class="calc-history-heading"><h2 id="calcHistoryTitle">Historique</h2><button type="button" id="clearCalcHistory">Effacer</button><button type="button" id="closeCalcHistory" aria-label="Fermer">✕</button></div><div id="calcHistoryList"></div></dialog>
-<script src="script.js?v=8"></script>
+<dialog id="unitDialog"><header><button id="cancelUnit" aria-label="Annuler">×</button><strong>Unités</strong><button id="confirmUnit" aria-label="Valider">✓</button></header><div id="unitCategories"></div><div id="unitList"></div><input id="unitSearch" type="search" placeholder="Rechercher parmi les unités" aria-label="Rechercher parmi les unités"></dialog><script src="script.js?v=9"></script>
 <script>
 const infoDialog = document.getElementById('infoDialog');
 document.getElementById('openInfo').addEventListener('click',()=>infoDialog.showModal());
