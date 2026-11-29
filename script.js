@@ -59,8 +59,10 @@ function calcDo(val, act) {
     } else if (act === 'equals') {
         try {
             const r = safeCalc(expr);
+            const result = fmtNum(r);
+            saveCalcHistory(expr, result);
             lastVal = r;
-            expr = fmtNum(r);
+            expr = result;
             isNew = true;
         } catch {
             calcPreviewEl.textContent = 'Erreur';
@@ -139,6 +141,7 @@ const KEY_ACTIONS = {
     'p': 'pi', '%': 'percent'
 };
 document.addEventListener('keydown', e => {
+    if (document.querySelector('dialog[open]')) return;
     if (!document.querySelector('.view[data-view="calc"]')?.classList.contains('active')) return;
     if ('0123456789.+-*/()'.includes(e.key)) {
         calcDo(e.key); e.preventDefault();
@@ -361,3 +364,69 @@ copyConvBtn?.addEventListener('click', () => {
 // Init
 updateUnits();
 renderCalc();
+
+/* Calculator history — independent from conversion history */
+const calcHistoryKey = 'nx_calc_hist';
+let calcHistory = [];
+try {
+    const saved = JSON.parse(localStorage.getItem(calcHistoryKey) || '[]');
+    if (Array.isArray(saved)) calcHistory = saved.filter(x => x && typeof x.expression === 'string' && typeof x.result === 'string').slice(0, 100);
+} catch {}
+function persistCalcHistory() {
+    try { localStorage.setItem(calcHistoryKey, JSON.stringify(calcHistory)); } catch {}
+}
+function saveCalcHistory(expression, result) {
+    if (calcHistory[0]?.expression === expression && calcHistory[0]?.result === result) return;
+    calcHistory.unshift({expression, result});
+    calcHistory = calcHistory.slice(0, 100);
+    persistCalcHistory();
+}
+const calcHistoryDialog = document.getElementById('calcHistoryDialog');
+function renderCalcHistory() {
+    const list = document.getElementById('calcHistoryList');
+    if (!list) return;
+    list.replaceChildren();
+    document.getElementById('clearCalcHistory').disabled = !calcHistory.length;
+    if (!calcHistory.length) {
+        const empty = document.createElement('p');
+        empty.className = 'calc-history-empty';
+        empty.textContent = 'Aucun calcul enregistré';
+        list.append(empty);
+        return;
+    }
+    for (const entry of calcHistory) {
+        const row = document.createElement('button');
+        row.type = 'button';
+        row.className = 'calc-history-entry';
+        const expression = document.createElement('span');
+        expression.textContent = entry.expression.replace(/\*/g, '×').replace(/\//g, '÷');
+        const result = document.createElement('strong');
+        result.textContent = '= ' + entry.result;
+        row.append(expression, result);
+        row.addEventListener('click', () => {
+            expr = entry.result;
+            lastVal = Number(entry.result.replace('∞','Infinity'));
+            isNew = true;
+            switchTab('calc');
+            renderCalc();
+            calcHistoryDialog.close();
+        });
+        list.append(row);
+    }
+}
+document.getElementById('openCalcHistory')?.addEventListener('click', () => {
+    renderCalcHistory();
+    calcHistoryDialog.showModal();
+});
+document.getElementById('closeCalcHistory')?.addEventListener('click', () => calcHistoryDialog.close());
+document.getElementById('clearCalcHistory')?.addEventListener('click', () => {
+    calcHistory = [];
+    persistCalcHistory();
+    renderCalcHistory();
+});
+calcHistoryDialog?.addEventListener('click', e => {
+    if (e.target === calcHistoryDialog) {
+        const r = calcHistoryDialog.getBoundingClientRect();
+        if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) calcHistoryDialog.close();
+    }
+});
