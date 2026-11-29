@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <title>Nexus Calculator Pro — Calculatrice & Convertisseur d'Unités en Ligne</title>
     <meta name="description" content="Calculatrice en ligne gratuite avec convertisseur d'unités complet. Calculs scientifiques, conversions de longueur, masse, température, vitesse et plus. Outil rapide, précis et sans inscription.">
@@ -27,6 +27,45 @@
 <style>
 :root{color-scheme:dark;--primary:#fff;--primary-dim:#242424;--primary-glow:transparent;--secondary:#fff;--secondary-dim:#242424;--accent:#fff;--dark:#000;--surface-0:#000;--surface-1:#17171a;--surface-2:#242426;--surface-3:#303033;--border:#29292c;--border-bright:#555;--text:#fff;--text-dim:#a1a1aa;--text-muted:#a1a1aa;--success:#fff;--error:#fff;--warning:#fff;--shadow-sm:none;--shadow-md:none;--shadow-lg:none}
 body{background:#000;color:#fff;font-family:system-ui,sans-serif}body::before{display:none}.main-nav{position:static;background:#000;border:0;backdrop-filter:none}.nav-inner{max-width:520px;height:56px;padding:0 16px}.nav-brand{color:#fff}.nav-title{background:none;-webkit-text-fill-color:#fff;color:#fff}.nav-logo-icon{width:22px;height:22px}main.container{max-width:520px;padding:0 16px 24px;margin:auto}.tool-section{margin:0;padding:0}.tool-card{background:#000;border:0;box-shadow:none;padding:0;max-width:none}.tabs{background:#17171a;border:0;padding:4px;gap:4px;border-radius:14px}.tab{background:none;color:#a1a1aa;border:0;border-radius:10px;box-shadow:none}.tab.active{background:#303033;color:#fff;box-shadow:none}.view.active{padding:0}.calc-display-area{background:#000;border:0;box-shadow:none;padding:14px 4px;margin:0;min-height:110px}.calc-display-header{margin:0}.display-label{display:none}.calc-display{color:#fff;font-size:clamp(32px,8vw,48px);font-family:inherit;overflow-wrap:anywhere}.calc-preview{color:#a1a1aa;font-size:22px;font-family:inherit}.sci-row,.calc-grid{gap:8px}.calc-btn,.calc-btn.sci,.calc-btn.function,.calc-btn.operator,.calc-btn.clear{background:#17171a;color:#fff;border:0;box-shadow:none;border-radius:16px;height:clamp(44px,7.5dvh,66px);min-height:0}.calc-btn.sci{height:40px;color:#a1a1aa}.calc-btn.operator,.calc-btn.function,.calc-btn.clear{background:#28282b}.calc-btn.equals{background:#fff;color:#000;border:0;box-shadow:none}.calc-btn:hover,.calc-btn:active,.calc-btn.pressed{filter:brightness(1.25);box-shadow:none}.keyboard-hint{display:none}.converter-body{padding:16px 0;gap:14px}.converter-body select,.converter-input,.result-card,.swap-btn{background:#17171a;color:#fff;border:1px solid #29292c;box-shadow:none;border-radius:14px}.result-value,.result-unit{color:#fff}.history,.guides-panel{background:#17171a;border:0;border-radius:14px;padding:12px 16px;margin:12px 0}.history summary,.guides-panel summary{cursor:pointer;color:#a1a1aa;font-size:14px}.history-header{margin-top:12px}.history-title{display:none}.guides-panel .content-section{margin:20px 0;padding:0}.guides-panel .content-grid,.guides-panel .footer-grid,.guides-panel .glossary-grid{grid-template-columns:1fr}.guides-panel .site-footer{background:none;border:0;padding:0}.guides-panel .container{padding:0}.conversion-table{overflow-x:auto}.ad-native-banner{margin:12px 0}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style><meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Nexus Calculator">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+button,summary{touch-action:manipulation}
+.info-trigger,.info-close{background:#17171a;color:#fff;border:0;border-radius:12px;min-width:40px;min-height:40px;display:grid;place-items:center;cursor:pointer}
+.info-trigger svg,.info-close svg{width:20px;height:20px}
+#infoDialog{position:fixed;inset:0;margin:auto;width:min(100%,520px);max-width:100%;max-height:85dvh;background:#000;color:#fff;border:1px solid #29292c;border-radius:20px;padding:16px;overflow:auto;overscroll-behavior:contain}
+#infoDialog::backdrop{background:#000b}
+.info-heading{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#000;z-index:3;padding:8px 0}
+#infoDialog .guides-panel{margin:0;padding:0;background:transparent}
+#infoDialog .guides-panel>summary{display:none}
+@media(max-width:600px){
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.main-nav{flex:0 0 auto}.nav-inner{height:48px;padding:0 12px}.nav-title{font-size:14px}
+main.container{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;padding:0 12px 8px}
+.tool-section,.tool-card{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;margin:0;padding:0}
+.tabs{flex:0 0 auto;margin:0}.tab{padding:8px 4px;min-height:36px;font-size:13px}.tab svg{width:17px;height:17px}
+.view.active{flex:1;min-height:0;gap:6px;padding:0}
+#calcView.active{display:grid;grid-template-rows:minmax(64px,1fr) minmax(30px,0.35fr) minmax(0,3fr)}
+.calc-display-area{min-height:0;display:flex;flex-direction:column;justify-content:flex-end;padding:4px 2px;overflow:hidden}
+.calc-display-header{flex:0 0 auto;min-height:24px}.copy-btn{min-height:28px}
+.calc-display{font-size:clamp(24px,8vw,46px);white-space:nowrap;overflow-x:auto;overflow-y:hidden;line-height:1.15;overflow-wrap:normal;scrollbar-width:none}
+.calc-preview{font-size:clamp(15px,4vw,22px);line-height:1.2;min-height:1.2em}
+.sci-row,.calc-grid{gap:6px;min-height:0}
+.calc-grid{grid-template-rows:repeat(5,minmax(0,1fr))}
+.sci-row .calc-btn,.calc-grid .calc-btn{height:100%;min-height:0;padding:0;border-radius:14px}
+.calc-grid .calc-btn{font-size:clamp(20px,6vw,32px)}
+#convertView.active{overflow:auto;overscroll-behavior:contain}
+.converter-body{padding:8px 0;gap:8px}.converter-body input,.converter-body select{font-size:16px}.history{margin:0}
+main>.ad-native-banner{display:none}
+#infoDialog{max-height:100dvh;height:100dvh;width:100%;max-width:100%;border:0;border-radius:0;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
+}
+@media(max-width:600px) and (max-height:520px){.nav-inner{height:36px}.calc-grid,.sci-row{gap:3px}.view.active{gap:3px}.calc-display-header{display:none}.calc-display-area{padding:0}.tab{min-height:28px;padding:3px}.calc-grid .calc-btn{border-radius:8px}}
 </style></head>
 <body>
 
@@ -41,12 +80,7 @@ body{background:#000;color:#fff;font-family:system-ui,sans-serif}body::before{di
                 
             </svg>
             <span class="nav-title">Nexus Calculator Pro</span>
-        </a>
-
-        
-
-        
-    </div>
+        </a><button type="button" class="info-trigger" id="openInfo" aria-label="Guides et informations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></button></div>
 </nav>
 
 <!-- =============================================
@@ -278,7 +312,7 @@ body{background:#000;color:#fff;font-family:system-ui,sans-serif}body::before{di
     <!-- =============================================
          GUIDE SECTION
          ============================================= -->
-    <details class="guides-panel"><summary>Guides &amp; infos</summary>
+    <dialog id="infoDialog" aria-labelledby="infoTitle"><div class="info-heading"><strong id="infoTitle">Guides &amp; infos</strong><button type="button" class="info-close" id="closeInfo" aria-label="Fermer">✕</button></div><details class="guides-panel" open><summary>Guides &amp; infos</summary>
 <section id="guide" class="content-section">
         <h2>Comment utiliser Nexus Calculator Pro</h2>
 
@@ -813,8 +847,13 @@ body{background:#000;color:#fff;font-family:system-ui,sans-serif}body::before{di
             </div>
         </div>
     </div>
-</footer></details></main>
+</footer></details></dialog></main>
 
 <script src="script.js?v=6"></script>
-</body>
+<script>
+const infoDialog = document.getElementById('infoDialog');
+document.getElementById('openInfo').addEventListener('click',()=>infoDialog.showModal());
+document.getElementById('closeInfo').addEventListener('click',()=>infoDialog.close());
+infoDialog.addEventListener('keydown',e=>e.stopPropagation());
+</script></body>
 </html>
