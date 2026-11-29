@@ -66,6 +66,17 @@ main>.ad-native-banner{display:none}
 #infoDialog{max-height:100dvh;height:100dvh;width:100%;max-width:100%;border:0;border-radius:0;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom)}
 }
 @media(max-width:600px) and (max-height:520px){.nav-inner{height:36px}.calc-grid,.sci-row{gap:3px}.view.active{gap:3px}.calc-display-header{display:none}.calc-display-area{padding:0}.tab{min-height:28px;padding:3px}.calc-grid .calc-btn{border-radius:8px}}
+</style><style>
+.nav-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.nav-brand{min-width:0;flex-shrink:1}.nav-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#calcHistoryDialog{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);max-width:100%;max-height:80dvh;padding:18px 16px max(18px,env(safe-area-inset-bottom));background:#17171a;color:#fff;border:1px solid #303033;border-radius:24px 24px 0 0;overflow:hidden}
+#calcHistoryDialog[open]{display:flex;flex-direction:column;gap:14px}
+#calcHistoryDialog::backdrop{background:rgba(0,0,0,.7)}
+.calc-history-heading{display:flex;align-items:center;gap:12px;flex-shrink:0}.calc-history-heading h2{font-size:20px;flex:1;margin:0;color:#fff}.calc-history-heading button{font:inherit;font-size:14px;background:none;border:0;color:#a1a1aa;cursor:pointer;padding:8px;min-height:40px}.calc-history-heading button:disabled{opacity:.4;cursor:default}
+#calcHistoryList{overflow:auto;min-height:0;overscroll-behavior:contain}
+.calc-history-entry{display:flex;flex-direction:column;align-items:flex-end;width:100%;padding:14px 10px;gap:4px;background:none;border:0;border-bottom:1px solid #303033;color:#a1a1aa;text-align:right;font:inherit;cursor:pointer;overflow-wrap:anywhere}
+.calc-history-entry strong{font-size:26px;font-weight:500;color:#fff;max-width:100%}.calc-history-entry span{max-width:100%}.calc-history-entry:hover,.calc-history-entry:active{background:#242426}.calc-history-empty{text-align:center;padding:32px 0;color:#a1a1aa}
+@media(min-width:601px){#calcHistoryDialog{inset:0;margin:auto;border-radius:24px}}
+@media(max-width:600px){.nav-inner{gap:8px}.nav-brand{gap:6px}.nav-actions{gap:6px}}
 </style></head>
 <body>
 
@@ -80,7 +91,7 @@ main>.ad-native-banner{display:none}
                 
             </svg>
             <span class="nav-title">Nexus Calculator Pro</span>
-        </a><button type="button" class="info-trigger" id="openInfo" aria-label="Guides et informations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></button></div>
+        </a><div class="nav-actions"><button type="button" class="info-trigger" id="openCalcHistory" aria-label="Historique des calculs" title="Historique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12H7.5"/></svg></button><button type="button" class="info-trigger" id="openInfo" aria-label="Guides et informations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v1"/></svg></button></div></div>
 </nav>
 
 <!-- =============================================
@@ -849,7 +860,8 @@ main>.ad-native-banner{display:none}
     </div>
 </footer></details></dialog></main>
 
-<script src="script.js?v=6"></script>
+<dialog id="calcHistoryDialog" aria-labelledby="calcHistoryTitle"><div class="calc-history-heading"><h2 id="calcHistoryTitle">Historique</h2><button type="button" id="clearCalcHistory">Effacer</button><button type="button" id="closeCalcHistory" aria-label="Fermer">✕</button></div><div id="calcHistoryList"></div></dialog>
+<script src="script.js?v=8"></script>
 <script>
 const infoDialog = document.getElementById('infoDialog');
 document.getElementById('openInfo').addEventListener('click',()=>infoDialog.showModal());
