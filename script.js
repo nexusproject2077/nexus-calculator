@@ -16,7 +16,7 @@ document.querySelectorAll('[data-nav-tab]').forEach(l => l.addEventListener('cli
 // === SAFE EXPRESSION EVALUATOR ===
 function safeCalc(expr) {
     const s = String(expr).replace(/\s/g, '');
-    if (!s || !/^[0-9+\-*/.()]+$/.test(s)) throw new Error('invalid');
+    if (!s || !/^(?:[0-9+\-*/.()]|[eE](?=[+-]?\d))+$/.test(s)) throw new Error('invalid');
     const r = new Function('"use strict";return(' + s + ')')();
     if (typeof r !== 'number') throw new Error('not a number');
     return r;
@@ -242,6 +242,13 @@ const UNITS = {
     }
 };
 
+Object.assign(UNITS, {"angle":{"deg":{"n":"Degré","f":0.017453292519943295},"µrad":{"n":"Microradian","f":0.000001},"µas":{"n":"Microseconde d’arc","f":4.84813681109536e-12},"mrad":{"n":"Milliradian","f":0.001},"mas":{"n":"Milliseconde d’arc","f":4.8481368110953594e-9},"min d’arc":{"n":"Minute d’arc","f":0.0002908882086657216},"rad":{"n":"Radian","f":1},"sec d’arc":{"n":"Seconde d’arc","f":0.00000484813681109536}},"currency":{"EUR":{"n":"Euro"},"USD":{"n":"Dollar américain"},"GBP":{"n":"Livre sterling"},"TRY":{"n":"Livre turque"},"JPY":{"n":"Yen"},"CHF":{"n":"Franc suisse"},"CAD":{"n":"Dollar canadien"},"AUD":{"n":"Dollar australien"},"CNY":{"n":"Yuan"}},"energy":{"J":{"n":"Joule","f":1},"kJ":{"n":"Kilojoule","f":1000},"cal":{"n":"Calorie","f":4.184},"kcal":{"n":"Kilocalorie","f":4184},"Wh":{"n":"Wattheure","f":3600},"kWh":{"n":"Kilowattheure","f":3600000},"eV":{"n":"Électronvolt","f":1.602176634e-19}},"force":{"N":{"n":"Newton","f":1},"kN":{"n":"Kilonewton","f":1000},"dyn":{"n":"Dyne","f":0.00001},"kgf":{"n":"Kilogramme-force","f":9.80665},"lbf":{"n":"Livre-force","f":4.4482216152605}},"fuel":{"L/100 km":{"n":"Litres aux 100 km","f":1},"km/L":{"n":"Kilomètres par litre","reciprocal":100},"mpg US":{"n":"Miles par gallon US","reciprocal":235.2145833333333},"mpg UK":{"n":"Miles par gallon impérial","reciprocal":282.480936331822}},"power":{"W":{"n":"Watt","f":1},"kW":{"n":"Kilowatt","f":1000},"MW":{"n":"Mégawatt","f":1000000},"hp":{"n":"Horsepower mécanique","f":745.6998715822702},"ch":{"n":"Cheval-vapeur","f":735.49875}},"pressure":{"Pa":{"n":"Pascal","f":1},"hPa":{"n":"Hectopascal","f":100},"kPa":{"n":"Kilopascal","f":1000},"bar":{"n":"Bar","f":100000},"atm":{"n":"Atmosphère","f":101325},"psi":{"n":"Livre par pouce carré","f":6894.757293168},"Torr":{"n":"Torr","f":133.32236842105263}}});
+Object.assign(UNITS.data, {bit:{n:'Bit',f:0.125},Ko:{n:'Kilooctet',f:1000},Mo:{n:'Mégaoctet',f:1e6},Go:{n:'Gigaoctet',f:1e9},To:{n:'Téraoctet',f:1e12}});
+for(const [oldKey,newKey] of [['KB','Kio'],['MB','Mio'],['GB','Gio'],['TB','Tio']]) { UNITS.data[newKey]={...UNITS.data[oldKey],n:({Kio:'Kibioctet',Mio:'Mébioctet',Gio:'Gibioctet',Tio:'Tébioctet'})[newKey]}; delete UNITS.data[oldKey]; }
+UNITS.area['ft²'].f=0.3048**2; UNITS.area['yd²'].f=0.9144**2; UNITS.volume.gal.f=3.785411784; UNITS.volume.fl_oz.f=3.785411784/128; UNITS.volume.cup.f=3.785411784/16; UNITS.mass.lb.f=.45359237; UNITS.mass.oz.f=.45359237/16; UNITS.mass.st.f=.45359237*14; UNITS.speed.kn.f=1852/3600; UNITS.speed.mach.n='Mach (air à 20 °C, approx.)';
+let fxRates=null, fxDate='', fxPending=null;
+function loadFx(){ if(fxPending)return fxPending; fxPending=fetch('https://api.frankfurter.dev/v1/latest?base=EUR').then(r=>{if(!r.ok)throw Error('HTTP');return r.json()}).then(d=>{fxRates={EUR:1,...d.rates};fxDate=d.date;convert(false)}).catch(()=>{if(catEl.value==='currency')resDisp.textContent='Taux indisponibles'}).finally(()=>{fxPending=null});return fxPending;}
+function convertPhysical(cat,v,from,to){if(cat==='temperature')return convertTemp(v,from,to);const a=UNITS[cat][from],b=UNITS[cat][to];if(from===to)return v;if(cat==='fuel'){const base=a.reciprocal?a.reciprocal/v:v;return b.reciprocal?b.reciprocal/base:base;}return v*a.f/b.f;}
 const catEl     = document.getElementById('category');
 const fromEl    = document.getElementById('fromUnit');
 const toEl      = document.getElementById('toUnit');
@@ -251,7 +258,7 @@ const resDisp   = document.getElementById('resultDisplay');
 const resUnit   = document.getElementById('resultUnit');
 const copyConvBtn = document.getElementById('copyConvBtn');
 
-let convHistory = JSON.parse(localStorage.getItem('nx_hist') || '[]');
+let convHistory=[];try{const saved=JSON.parse(localStorage.getItem('nx_hist')||'[]');if(Array.isArray(saved))convHistory=saved.filter(x=>typeof x==='string');}catch{}
 renderHistory();
 
 function updateUnits() {
@@ -288,23 +295,24 @@ function fmtConv(n) {
 
 function convert(addHist = true) {
     const raw = cvInput.value.trim();
-    const v   = raw === '' ? 0 : parseFloat(raw);
-    if (isNaN(v)) { resDisp.textContent = '—'; resUnit.textContent = ''; return; }
+    let v;try{v=raw===''?0:safeCalc(raw);}catch{v=NaN;}
+    if (!Number.isFinite(v)) { resDisp.textContent = '—'; resUnit.textContent = ''; return; }
 
     const cat  = catEl.value;
     const from = fromEl.value;
     const to   = toEl.value;
     let result;
 
-    if (cat === 'temperature') {
-        result = convertTemp(v, from, to);
-    } else {
-        result = (v * UNITS[cat][from].f) / UNITS[cat][to].f;
-    }
+    if(cat==='currency'){
+        if(!fxRates){resDisp.textContent='Chargement…';resUnit.textContent='';loadFx();return;}
+        if(!fxRates[from]||!fxRates[to]){resDisp.textContent='Taux indisponibles';resUnit.textContent='';return;}
+        result=v/fxRates[from]*fxRates[to];
+    } else result=convertPhysical(cat,v,from,to);
 
     const fmt = fmtConv(result);
     resDisp.textContent = fmt;
     resUnit.textContent = to;
+    document.getElementById('fxStatus').textContent=cat==='currency'?'Taux BCE : '+fxDate:'';
 
     if (addHist && raw !== '' && from !== to) {
         addConvHistory(`${v} ${from} → ${fmt} ${to}`);
@@ -319,7 +327,7 @@ function syncConverterValue() {
 function addConvHistory(entry) {
     convHistory.unshift(entry);
     convHistory = convHistory.slice(0, 10);
-    localStorage.setItem('nx_hist', JSON.stringify(convHistory));
+    try{localStorage.setItem('nx_hist', JSON.stringify(convHistory));}catch{}
     renderHistory();
 }
 
@@ -407,7 +415,7 @@ function renderCalcHistory() {
             expr = entry.result;
             lastVal = Number(entry.result.replace('∞','Infinity'));
             isNew = true;
-            switchTab('calc');
+            setMode('basic');
             renderCalc();
             calcHistoryDialog.close();
         });
@@ -430,3 +438,22 @@ calcHistoryDialog?.addEventListener('click', e => {
         if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) calcHistoryDialog.close();
     }
 });
+
+const modeMenu=document.getElementById('modeMenu'), modeButton=document.getElementById('modeButton');
+let currentMode='basic';
+function setMode(mode){currentMode=mode;document.body.dataset.mode=mode;switchTab(mode==='convert'?'convert':'calc');document.getElementById('notesPanel').hidden=mode!=='notes';modeMenu.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));modeMenu.hidden=true;modeButton.setAttribute('aria-expanded','false');}
+modeButton.addEventListener('click',()=>{modeMenu.hidden=!modeMenu.hidden;modeButton.setAttribute('aria-expanded',String(!modeMenu.hidden));});
+modeMenu.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(b)setMode(b.dataset.mode);});
+document.addEventListener('click',e=>{if(!modeMenu.contains(e.target)&&!modeButton.contains(e.target)){modeMenu.hidden=true;modeButton.setAttribute('aria-expanded','false');}});
+const notes=document.getElementById('mathNotes');try{notes.value=localStorage.getItem('nx_notes')||'';}catch{}notes.addEventListener('input',()=>{try{localStorage.setItem('nx_notes',notes.value);}catch{}});
+document.getElementById('notesEval').addEventListener('click',()=>{const line=notes.value.split('\n').filter(x=>x.trim()).pop()||'';try{const result=fmtNum(safeCalc(line));notes.value+='\n= '+result+'\n';notes.dispatchEvent(new Event('input'));saveCalcHistory(line,result);}catch{document.getElementById('notesStatus').textContent='Expression invalide';}});
+const unitDialog=document.getElementById('unitDialog'),unitSearch=document.getElementById('unitSearch'),unitCategories=document.getElementById('unitCategories'),unitList=document.getElementById('unitList');
+let unitSide='from',draftCat='length',draftUnit='';
+function drawUnits(){unitCategories.replaceChildren();for(const o of catEl.options){const b=document.createElement('button');b.type='button';b.textContent=o.textContent;b.setAttribute('aria-pressed',String(o.value===draftCat));b.onclick=()=>{draftCat=o.value;draftUnit=Object.keys(UNITS[draftCat])[0];unitSearch.value='';drawUnits();};unitCategories.append(b);}const q=unitSearch.value.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');unitList.replaceChildren();for(const [k,d] of Object.entries(UNITS[draftCat])){if(!(d.n+' '+k).toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(q))continue;const b=document.createElement('button');b.type='button';b.className='unit-choice';b.setAttribute('aria-pressed',String(k===draftUnit));const name=document.createElement('span'),symbol=document.createElement('small');name.textContent=d.n;symbol.textContent=k;b.append(name,symbol);b.onclick=()=>{draftUnit=k;drawUnits();};unitList.append(b);}if(!unitList.children.length)unitList.textContent='Aucune unité trouvée';}
+function openUnits(side){unitSide=side;draftCat=catEl.value;draftUnit=(side==='from'?fromEl:toEl).value;unitSearch.value='';drawUnits();unitDialog.showModal();}
+document.getElementById('pickFrom').onclick=()=>openUnits('from');document.getElementById('pickTo').onclick=()=>openUnits('to');unitSearch.oninput=drawUnits;document.getElementById('confirmUnit').onclick=()=>{if(catEl.value!==draftCat){catEl.value=draftCat;updateUnits();}const target=unitSide==='from'?fromEl:toEl;target.value=draftUnit;convert(false);unitDialog.close();};document.getElementById('cancelUnit').onclick=()=>unitDialog.close();
+function refreshUnitLabels(){document.getElementById('pickFrom').textContent=fromEl.value+' ⌄';document.getElementById('pickTo').textContent=toEl.value+' ⌄';}
+new MutationObserver(refreshUnitLabels).observe(resDisp,{childList:true,characterData:true,subtree:true});for(const el of [catEl,fromEl,toEl,swapEl,document.getElementById('confirmUnit')])el.addEventListener('click',refreshUnitLabels);refreshUnitLabels();
+document.getElementById('convertPad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.key;let v=cvInput.value;if(k==='C')v='';else if(k==='⌫')v=v.slice(0,-1);else if(k==='='){try{v=fmtNum(safeCalc(v||'0'));}catch{return;}}else v+=k;cvInput.value=v;convert(k==='=');});
+document.addEventListener('keydown',e=>{if(currentMode==='notes'||e.target.matches('input,textarea'))e.stopImmediatePropagation();},true);
+setMode('basic');
